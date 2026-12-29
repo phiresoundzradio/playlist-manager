@@ -295,21 +295,25 @@
         float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
         vec3 seen(vec2 p){return texture2D(sky,(p-.5*res)/max(res.x,res.y)*.86+.5+shift).rgb;}
         // the rim: smooth strands of light that drift round the oval, a few of them trailing away from it
-        vec3 rim(vec2 p,vec4 a,vec4 b,vec3 h){
+        vec3 rim(vec2 p,vec4 a,vec4 b,vec3 h,float far){
           if(a.z<2.)return vec3(0.);
-          vec2 v=p-a.xy,n=v/a.zw;float e=length(n);if(e>2.2||e<.55)return vec3(0.);
-          float d=(e-1.)*e/max(length(v/(a.zw*a.zw)),1e-6)/a.z,g=atan(n.y,n.x),px=1.1/a.z,s=0.,o=0.;
-          for(int i=0;i<9;i++){float k=float(i),ph=k*2.39+b.z,dir=mod(k,2.)*2.-1.;
-            float out_=max(sin(g+ph*1.7+t*.10*dir),0.);
-            float at=.036+.040*sin(2.*g+ph+t*.32*dir)+.022*sin(3.*g-ph*1.7-t*.26*dir)+.009*sin(5.*g+ph*3.+t*.41)
-              +(k>5.?.34*out_*out_*out_*(1.+.35*sin(2.*g-ph+t*.2)):0.)+.03*b.y*sin(g*4.+ph+t);
-            float wd=(k>5.?.0045:.0085+.005*sin(g*3.+ph))+px*.55;
-            float x=d-at,l=wd*wd/(x*x+wd*wd),br=.42+.58*sin(g*2.+ph*2.+t*.38*dir);br=max(br,.06);
-            if(k>5.)o+=l*br*(.35+.65*out_);else s+=l*br;}
-          float body=exp(-abs(d-.026)*24.),halo=d>0.?exp(-d*4.6):exp(d*15.);
-          float up=1.+.28*sin(g*1.-1.2+t*.13+b.z);
-          float hot=s*.62+body*.46;
-          vec3 c=h*(hot*1.15*up+o*.85+halo*.30)+vec3(1.,.97,.93)*hot*hot*.36*up;
+          vec2 v=p-a.xy,n=v/a.zw;float e=length(n);if(e>1.9||e<.72)return vec3(0.);
+          float d=(e-1.)*e/max(length(v/(a.zw*a.zw)),1e-6)/a.z,px=1.1/a.z,s=0.,o=0.,ad=abs(d-.03);
+          vec3 c=h*(exp(-ad*24.)*.53+(d>0.?exp(-d*4.6)*smoothstep(.95,.6,d):exp(d*15.))*.30);
+          if(ad<.62&&d>-.2){                                   // strands are only worked out close to the rim
+            float g=atan(n.y,n.x);
+            if(ad<.2){for(int i=0;i<6;i++){float k=float(i),ph=k*2.39+b.z,dir=mod(k,2.)*2.-1.,q=2.*g+ph;
+                float at=.036+.040*sin(q+t*.32*dir)+.022*sin(3.*g-ph*1.7-t*.26*dir)+.009*sin(5.*g+ph*3.+t*.41);
+                float wd=.0085+px*.55,x=d-at;
+                s+=wd*wd/(x*x+wd*wd)*max(.42+.58*sin(q+ph+t*.38*dir),.06);}
+              s*=smoothstep(.2,.12,ad);}
+            if(far>.5&&d>-.04){for(int i=6;i<9;i++){float k=float(i),ph=k*2.39+b.z,dir=mod(k,2.)*2.-1.,q=2.*g+ph;
+                float w3=max(sin(g+ph*1.7+t*.10*dir),0.),at=.036+.040*sin(q+t*.32*dir)+.34*w3*w3*w3*(1.+.35*sin(q-2.*ph+t*.2));
+                float wd=.0045+px*.55,x=d-at;
+                o+=wd*wd/(x*x+wd*wd)*max(.42+.58*sin(q+ph+t*.38*dir),.06)*(.35+.65*w3);}
+              o*=smoothstep(.62,.5,ad);}
+            float up=1.+.28*sin(g-1.2+t*.13+b.z),hot=s*.62+exp(-ad*24.)*.46;
+            c+=h*(s*.71*up+o*.85)+vec3(1.,.97,.93)*hot*hot*.36*up;}
           return c*b.x;}
         // the scene: what is near slides against what is far, so it has depth when you look in
         vec2 into(vec2 p,vec4 a,vec4 b){vec2 n=(p-a.xy)/a.zw;
@@ -319,7 +323,7 @@
         vec3 inside(vec3 c,vec2 p,vec4 a,vec4 b,vec3 h){float e=length((p-a.xy)/a.zw);
           c*=(1.12+.14*b.y)*min(b.x*1.15,1.12);
           c*=1.-.42*smoothstep(.6,1.,e)*(1.-b.y*.6);
-          float veil=soft((p-a.xy)/a.z*2.2+vec2(t*.08,-t*.11)+b.z*9.)*soft((p-a.xy)/a.z*4.6-vec2(t*.1,t*.05));
+          float veil=soft((p-a.xy)/a.z*2.2+vec2(t*.08,-t*.11)+b.z*9.)*.6;
           c+=h*veil*(.30*(1.-b.y)*b.x+.05)*smoothstep(.2,1.,e);
           return c+h*b.x*.55*pow(e,9.);}
         void main(){
@@ -330,7 +334,7 @@
             vec2 g=vec2((p.x-.5*res.x)/res.y*z*1.5,z*2.6);
             float n1=soft(g*vec2(1.,1.4)+vec2(t*.10,t*.42))-.5,n2=soft(g*vec2(2.3,3.2)+vec2(-t*.16,t*.62)+31.)-.5;
             float rg=0.;
-            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){float l=length((p-a.xy-vec2(0.,a.w))*vec2(1.,3.6))/a.z;rg+=sin(l*13.-t*1.5)*exp(-l*1.05)*q[${i}].x;}}`)}
+            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){float l=length((p-a.xy-vec2(0.,a.w))*vec2(1.,3.6))/a.z;if(l<3.)rg+=sin(l*13.-t*1.5)*exp(-l*1.05)*q[${i}].x;}}`)}
             rip=vec2(n1*.9+n2*.5,n1*.7+n2*.8)*(.35+3.2*dy)+vec2(0.,rg*.10);
             vec2 m=vec2(p.x+rip.x*res.y*.030,2.*H-p.y-abs(rip.y)*res.y*.05);
             c=seen(m)*(.26+.5*exp(-dy*9.))+vec3(.012,.016,.040);
@@ -338,28 +342,28 @@
             ${each(i => `{vec4 a=w[${i}],b=q[${i}];float base=a.y+a.w,u=p.y-base;if(a.z>2.){
               vec2 r=vec2(p.x+rip.x*res.y*.026*(1.-.45*smoothstep(0.,a.w*1.6,u)),base-u*1.10-rip.y*res.y*.035);
               float fade=smoothstep(-2.,3.,u)*exp(-max(u,0.)/(a.w*.72));
-              if(u>-3.&&abs(p.x-a.x)<a.z*2.6){
+              if(u>-3.&&fade>.02&&abs(p.x-a.x)<a.z*1.7){
                 float e=length((r-a.xy)/a.zw);
-                vec3 k=rim(r,a,b,hue[${i}])*.62;
+                vec3 k=rim(r,a,b,hue[${i}],0.)*.62;
                 if(e<1.02)k+=inside(texture2D(s${i},into(r,a,b)).rgb,r,a,b,hue[${i}])*.62*smoothstep(1.02,.98,e);
                 c=mix(c,c*.35,fade*smoothstep(1.02,.98,e)*.8)+k*fade;}
-              float l=length((p-vec2(a.x,base))*vec2(1.,3.1))/a.z;
-              c+=hue[${i}]*b.x*(exp(-l*1.5)*.30+exp(-l*.6)*max(rip.y,0.)*.42);}}`)}
+              vec2 o=(p-vec2(a.x,base))*vec2(1.,3.1)/a.z;float f=1./(1.+dot(o,o)*.55);
+              c+=hue[${i}]*b.x*f*(f*.27+max(rip.y,0.)*.42);}}`)}
           }
           if(p.y<H+1.){vec3 k=seen(p);
             k+=vec3(.10,.10,.24)*exp(-(H-p.y)/res.y*13.);                          // a faint glow along the horizon
-            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){vec2 v=(p-a.xy)/a.zw;k+=hue[${i}]*q[${i}].x*.085*exp(-dot(v,v)*.42);}}`)}
+            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){vec2 v=(p-a.xy)/a.zw;float l=dot(v,v);if(l<11.)k+=hue[${i}]*q[${i}].x*.085*exp(-l*.42);}}`)}
             c=p.y>H-1.?mix(k,c,wet):k;}
           // long threads of light that drift between the portals
           float X=p.x/res.x;
-          for(int i=0;i<3;i++){float k=float(i),y=w[2].y/res.y+(k-1.)*.13+.085*sin(X*5.+k*2.1+t*.13)+.04*sin(X*11.-k*1.3-t*.19);
+          if(p.y<H)for(int i=0;i<3;i++){float k=float(i),y=w[2].y/res.y+(k-1.)*.13+.085*sin(X*5.+k*2.1+t*.13)+.04*sin(X*11.-k*1.3-t*.19);
             float d=abs(p.y/res.y-y),b=pow(.5+.5*sin(X*7.+k*2.6-t*.16),3.);
             vec3 h=mix(vec3(.40,.50,1.),vec3(1.,.70,.42),.5+.5*sin(X*4.+k*2.+.6));
             c+=h*b*(.0011/(d+.0016)*.36+exp(-d*60.)*.05)*(1.-wet)*sc;}
-          ${[0, 4, 1, 3, 2].map(i => `{vec4 a=w[${i}],b=q[${i}];if(a.z>2.){vec2 v=p-a.xy;float e=length(v/a.zw);
+          ${[0, 4, 1, 3, 2].map(i => `{vec4 a=w[${i}],b=q[${i}];vec2 v=p-a.xy;if(a.z>2.&&abs(v.x)<a.z*1.9&&abs(v.y)<a.w*1.6){float e=length(v/a.zw);
             if(e<1.03){vec3 k=inside(texture2D(s${i},into(p,a,b)).rgb,p,a,b,hue[${i}]);
               float pxl=length(v/(a.zw*a.zw))/max(e,.01);c=mix(c,k,smoothstep(1.+pxl,1.-pxl,e)*b.w);}
-            c+=rim(p,a,b,hue[${i}])*smoothstep(a.w+3.,a.w-3.,v.y);}}`).join('')}
+            c+=rim(p,a,b,hue[${i}],1.)*smoothstep(a.w+3.,a.w-3.,v.y);}}`).join('')}
           c=1.-exp(-c*1.12);c=mix(c,c*c*(3.-2.*c),.35);
           gl_FragColor=vec4(c,1.);}`);
       g.linkProgram(prog);
@@ -395,7 +399,7 @@
         worlds.forEach((o, i) => { const m = o.lens.querySelector('img'); ready(m, () => put(i + 1, m, 512, 1024)); });
         g.uniform3fv(u('hue[0]'), hues.slice(0, N).flat());
         const uw = u('w[0]'), uq = u('q[0]'), ur = u('res'), us = u('shift'), ut = u('t'), uh = u('H'), uc = u('sc');
-        sizeSpace = () => { sk = Math.min(devicePixelRatio || 1, innerWidth > 900 ? 1.5 : 2) * sharp; sc.width = innerWidth * sk; sc.height = innerHeight * sk; g.viewport(0, 0, sc.width, sc.height); };
+        sizeSpace = () => { sk = Math.min(devicePixelRatio || 1, 2, Math.max(.8, Math.sqrt(1.3e6 / (innerWidth * innerHeight)))) * sharp; sc.width = innerWidth * sk; sc.height = innerHeight * sk; g.viewport(0, 0, sc.width, sc.height); };
         drawSpace = t => {
           const w = [], q = [];
           for (const o of worlds) { w.push(o.x * sk, o.y * sk, o.rx * sk, o.ry * sk); q.push(o.power, o.zoom, o.i * 1.7 + .4, o.cover); }
