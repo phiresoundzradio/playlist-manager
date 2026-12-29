@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- search and sharing -->
+<title>Phire Hub | DJs, music production and radio</title>
+<meta name="description" content="Your source for everything Phire: book a DJ, get beats and full projects made, and find Phire Soundz Radio.">
+<link rel="canonical" href="https://phirehub.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phire Hub">
+<meta property="og:url" content="https://phirehub.com/">
+<meta property="og:title" content="Phire Hub">
+<meta property="og:description" content="Your source for everything Phire.">
+<meta property="og:image" content="https://phirehub.com/share-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Phire Hub logo glowing over firelight">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://phirehub.com/#site", "name": "Phire Hub", "url": "https://phirehub.com/", "publisher": {"@id": "https://phirehub.com/#org"}}, {"@type": "Organization", "@id": "https://phirehub.com/#org", "name": "Phire Hub", "url": "https://phirehub.com/", "logo": "https://phirehub.com/favicon.png", "email": "hello@phirehub.com"}]}</script>
+<!-- /search and sharing -->
+<meta name="theme-color" content="#0c0604">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Hanken+Grotesk:wght@400;500&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  html{overflow:hidden}
+  body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;overflow:hidden;
+    background:#0c0604 radial-gradient(70% 55% at 50% 46%,#2b1209 0%,#160905 50%,#0c0604 100%);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4e9e0;-webkit-font-smoothing:antialiased}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,#000a 100%)}
+  main{position:relative;z-index:2;display:grid;place-content:center;justify-items:center;padding:32px 24px}
+  .mark{position:relative;width:min(68vw,520px)}
+  .glow{position:absolute;inset:-30% -20%;background:radial-gradient(closest-side,#ff6a1a55,#ff4d0018 60%,transparent);
+    filter:blur(30px);animation:breathe 5s ease-in-out infinite}
+  .logo{position:relative;display:block;width:100%;height:auto;
+    filter:drop-shadow(0 0 14px #ff8a3d40) drop-shadow(0 18px 40px #0009);
+    opacity:0;animation:reveal 1.4s .1s cubic-bezier(.2,.7,.2,1) forwards}
+  .rule{width:64px;height:1px;margin:clamp(26px,5vh,40px) 0 clamp(16px,3vh,22px);
+    background:linear-gradient(90deg,transparent,#ff9a4d,transparent);opacity:0;animation:fade 1s .9s forwards}
+  .tagline{font-size:clamp(.72rem,1.9vw,.95rem);font-weight:500;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;
+    text-align:center;color:#e9d8ca;opacity:0;animation:fade 1.2s 1.1s forwards}
+  .nw{white-space:nowrap}
+  @media (max-width:520px){.tagline{letter-spacing:.3em;text-indent:.3em;line-height:2}}
+  .tagline b{font-weight:700;color:#ffb37a}
+  .contact{margin-top:clamp(22px,4vh,34px);font-size:clamp(.8rem,1.8vw,.9rem);letter-spacing:.08em;color:#f4e9e0;text-decoration:none;
+    padding:8px 18px;border:1px solid #ff9a4d33;border-radius:999px;opacity:0;animation:fade 1.2s 1.4s forwards;transition:color .2s,border-color .2s,background .2s}
+  .contact:hover,.contact:focus-visible{color:#fff;border-color:#ff9a4d99;background:#ff8a3d14}
+  footer{position:relative;z-index:2;text-align:center;padding:0 16px 22px;font-size:.72rem;letter-spacing:.12em;color:#fff3e8;text-shadow:0 0 6px #1a0500,0 0 3px #1a0500}
+  @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+  @keyframes reveal{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #fire{z-index:0}
+  #embers{z-index:3}
+  .mark{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));will-change:transform}
+  /* bands of heat that travel up through the letters, clipped to the logo's shape */
+  .heat{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;animation:fade 1.2s 1s forwards;
+    -webkit-mask:url(logo.png) center/100% 100% no-repeat;mask:url(logo.png) center/100% 100% no-repeat}
+  .heat::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:300%;
+    background:repeating-linear-gradient(176deg,#ff5a1000 0 8%,#ff5a10b0 15%,#ffd070d0 18%,#ff7a1a90 21%,#ff5a1000 33.333%);
+    animation:climb 4.5s linear infinite}
+  @keyframes climb{to{transform:translateY(-33.333%)}}
+  .contact{position:relative;background:#1a0a05b3;animation:fade 1.2s 1.4s forwards,ember 3.2s 2.6s ease-in-out infinite}
+  .contact:hover,.contact:focus-visible{background:#ff6a1a40}
+  @keyframes ember{0%,100%{box-shadow:0 0 0 0 #ff7a1a00}50%{box-shadow:0 0 22px 1px #ff7a1a59;border-color:#ff9a4d99}}
+  .book{margin-top:clamp(22px,4vh,34px);font-size:clamp(.95rem,2vw,1.05rem);font-weight:700;letter-spacing:.04em;color:#1d0a03;text-decoration:none;
+    padding:14px 30px;border-radius:999px;background:#ff8f42;opacity:0;animation:fade 1.2s 1.3s forwards;transition:background .2s}
+  .book:hover,.book:focus-visible{background:#ffb37a}
+  .book+.contact{margin-top:16px}
+  @media (max-height:520px){.book{margin-top:10px;padding:9px 24px}.book+.contact{margin-top:8px}.mark{width:min(50vw,58vh)}main{padding:12px 24px}.rule{margin:12px 0 8px}.contact{margin-top:12px}footer{padding-bottom:10px}}
+  /* ---------- The worlds: three portals ringed in fire ---------- */
+  main,footer{transition:opacity .5s,transform .9s cubic-bezier(.5,0,.2,1),visibility 0s}
+  .in main,.in footer{opacity:0;visibility:hidden;transition:opacity .45s,transform .9s cubic-bezier(.5,0,.2,1),visibility 0s .9s}
+  .in main{transform:scale(1.7)}
+  #fire{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity 1.2s}
+  .in #fire{transform:translateY(70%);opacity:0}
+  #rings{z-index:4}
+  .worlds{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden auto;overscroll-behavior:contain;
+    padding:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
+    font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+  .in .worlds{visibility:visible;opacity:1;transition:opacity .5s .15s}
+  .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(20px,4vw,56px)}
+  .home{justify-self:start;display:block;padding:6px 0}
+  .home img{display:block;width:76px;height:auto}
+  h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-variation-settings:"opsz" 26;font-weight:400;color:#f6f1ed;letter-spacing:-.015em}
+  h2{font-size:clamp(1.55rem,2.9vw,2.5rem);line-height:1.15;outline:0;text-align:center}
+  .row{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,60px);padding:clamp(20px,4vh,44px) 24px}
+  .world{--d:min(13vw,36vh,235px);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
+  .world.mid{--d:min(16vw,42vh,300px)}
+  .world.main{--d:min(20.5vw,52vh,390px)}
+  .lens{width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));will-change:transform}
+  .lens img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+  .noring .lens{box-shadow:0 0 0 2px #ff9457,0 0 34px #ff6a1a88}
+  .text{transition:opacity .4s}
+  h3{font-size:clamp(1.15rem,1.65vw,1.7rem);line-height:1.15;margin-top:clamp(24px,4.4vh,44px);transition:color .3s}
+  .mid h3{font-size:clamp(1.25rem,1.9vw,2rem)}
+  .main h3{font-size:clamp(1.6rem,2.5vw,2.4rem)}
+  .world p{margin-top:8px;font-size:1.02rem;line-height:1.45;max-width:17em;margin-inline:auto;text-wrap:balance}
+  .soon .lens img{filter:brightness(.62)}
+  a.world:hover .lens img,a.world:focus-visible .lens img{transform:scale(1.12)}
+  a.world:hover h3,a.world:focus-visible h3{color:#ff9457}
+  a.world:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .tube{justify-self:center;display:flex;align-items:center;gap:11px;padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;transition:color .3s}
+  .tube::before{content:"";flex:none;border-left:9px solid #ff9457;border-block:5.5px solid transparent}
+  .tube:hover,.tube:focus-visible{color:#ff9457}
+  .leaving .tube,.leaving .text,.leaving .top,.leaving .world:not(.go){opacity:0;transition:opacity .35s}
+  .leaving .worlds{overflow:hidden}
+  .go{position:relative;z-index:2}
+  #veil{position:fixed;inset:0;z-index:5;background:#0d0b0a;opacity:0;pointer-events:none}
+  .leaving #veil{opacity:1;transition:opacity .45s .5s}
+  @media (max-width:900px) and (orientation:portrait){
+    .worlds{padding-top:max(16px,env(safe-area-inset-top))}
+    .top{padding:0 24px;grid-template-columns:auto 1fr}h2{text-align:right}
+    .home img{width:58px}
+    .row{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:start;justify-items:center;gap:20px 14px;padding:22px 14px 6px}
+    .world,.world.mid{--d:min(35vw,17.5vh)}
+    .world.main{--d:min(44vw,21vh);order:-2;grid-column:1/-1;grid-template-columns:auto auto;align-items:center;gap:clamp(26px,7vw,56px);text-align:left}
+    .world.mid{order:-1}
+    h3,.mid h3,.main h3{margin-top:clamp(14px,2.4vh,26px);font-size:clamp(1.2rem,3.3vw,1.8rem);white-space:nowrap}
+    .main h3{margin-top:0;font-size:clamp(1.75rem,5vw,2.6rem)}
+    .world p{font-size:1rem;line-height:1.35;margin-top:4px;max-width:11em}
+    .main p{margin-inline:0}
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    .worlds{padding:10px 0}.tube{padding:4px 16px;font-size:.85rem}.home{padding:0}.home img{width:52px}h2{font-size:1.3rem}
+    .row{padding:14px 24px}.world{--d:min(14vw,36vh)}.world.mid{--d:min(15vw,39vh)}.world.main{--d:min(18vw,45vh)}
+    h3,.mid h3,.main h3{font-size:1.1rem;margin-top:14px}.world p{font-size:.85rem;margin-top:2px}
+  }
+  @media (prefers-reduced-motion:reduce){main,footer,#fire,.worlds,.lens img,.leaving *{transition:none!important}.in main{transform:none}
+    .leaving #veil{opacity:0}.glow,.heat::before{animation:none}.heat{display:none}
+    .logo,.rule,.tagline,.book,.contact{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas id="rings" aria-hidden="true"></canvas>
+  <main>
+    <a class="mark" href="#worlds" aria-label="Enter Phire Hub">
+      <div class="glow" aria-hidden="true"></div>
+      <img class="logo" src="logo.png" alt="Phire Hub" width="651" height="410">
+      <div class="heat" aria-hidden="true"></div>
+    </a>
+    <div class="rule" aria-hidden="true"></div>
+    <h1 class="tagline">Your source for <span class="nw">everything <b>Phire</b></span></h1>
+    <a class="book" href="#worlds">Enter</a>
+    <a class="contact" href="mailto:hello@phirehub.com">hello@phirehub.com</a>
+  </main>
+  <section class="worlds" aria-labelledby="pick" inert>
+    <div class="top">
+      <a class="home" href="#" aria-label="Back to the front page"><img src="logo.png" alt="" width="651" height="410"></a>
+      <h2 id="pick" tabindex="-1">Choose your world</h2>
+    </div>
+    <div class="row">
+      <div class="world soon">
+        <div class="lens"><img src="world-playlists.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Playlist manager</h3><p>Coming soon</p></div>
+      </div>
+      <a class="world mid" href="/production/">
+        <div class="lens"><img src="world-production.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Music production</h3><p>Beats and full projects</p></div>
+      </a>
+      <a class="world main" href="/dj/">
+        <div class="lens"><img src="world-dj.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Book a DJ</h3><p>DJ Era NYC and DJ Mika</p></div>
+      </a>
+      <a class="world mid" href="/phiresoundzradio/">
+        <div class="lens"><img src="world-radio.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Phire Soundz Radio</h3><p>Coming back soon</p></div>
+      </a>
+      <a class="world" href="https://portal.phirehub.com/">
+        <div class="lens"><img src="world-portal.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Client portal</h3><p>Sign in for clients</p></div>
+      </a>
+    </div>
+    <a class="tube" href="https://youtube.com/@phiresoundzradio">Watch Phire Soundz Radio on YouTube</a>
+  </section>
+  <div id="veil"></div>
+  <footer>© <span id="y">2026</span> Phire Hub</footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mark = document.querySelector('.mark');
+    const heat = { x: 0.5, near: 0, flare: 0 };   // where the pointer is, how strongly it pulls, tap flare
+
+    /* ---------- Flames along the bottom (WebGL; the page works without it) ---------- */
+    const fire = document.getElementById('fire');
+    const gl = fire.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+    let drawFire = () => {}, sizeFire = () => {};
+    if (gl) {
+      const vert = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+      const frag = `precision highp float;
+        uniform vec2 res; uniform float t, px, near, flare, span;
+        uniform sampler2D grain;   // random values from a texture: computed ones differ between graphics chips
+        float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
+        float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.;a*=.5;}return v;}
+        void main(){
+          vec2 uv=gl_FragCoord.xy/res;
+          float x=uv.x*span, y=uv.y;
+          float d=(uv.x-px)*span;
+          float tall=.27+.07*sin(x*1.3+t*.5)+.13*near*exp(-d*d*7.)+.22*flare;
+          vec2 q=vec2(x*2.6,y*3.2-t*.75);
+          q.x+=(fbm(q*.8+vec2(0.,-t*.35))-.5)*1.5;
+          float n=fbm(q*vec2(1.5,1.));
+          float f=n*1.75-y/tall;
+          float body=smoothstep(.0,.75,f);
+          float core=smoothstep(.45,1.15,f);
+          vec3 c=mix(vec3(.50,.07,.01),vec3(1.,.36,.06),body);
+          c=mix(c,vec3(1.,.70,.30),core*.75);
+          float a=body*.9*smoothstep(1.,.45,y);
+          float haze=.16*exp(-y*4.5)*(1.+flare);
+          gl_FragColor=vec4(c*a+vec3(1.,.3,.05)*haze,min(1.,a+haze*.4));
+        }`;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); };
+      const prog = gl.createProgram();
+      sh(gl.VERTEX_SHADER, vert); sh(gl.FRAGMENT_SHADER, frag); gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p');
+        gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 256, 256, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, Uint8Array.from({ length: 65536 }, () => Math.random() * 256));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        const u = {}; for (const n of ['res', 't', 'px', 'near', 'flare', 'span']) u[n] = gl.getUniformLocation(prog, n);
+        sizeFire = () => {   // drawn small and scaled up: flames are soft, and it saves battery
+          const k = Math.min(0.6, 640 / innerWidth);
+          fire.width = Math.max(1, innerWidth * k); fire.height = Math.max(1, innerHeight * k);
+          gl.viewport(0, 0, fire.width, fire.height);
+        };
+        drawFire = t => {
+          gl.uniform2f(u.res, fire.width, fire.height); gl.uniform1f(u.t, t % 3600);
+          gl.uniform1f(u.px, heat.x); gl.uniform1f(u.near, heat.near); gl.uniform1f(u.flare, heat.flare);
+          gl.uniform1f(u.span, Math.max(0.9, innerWidth / innerHeight * 1.6));
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+      }
+    }
+
+    /* ---------- Rings of fire around the portals ---------- */
+    const root = document.documentElement, worlds = [...document.querySelectorAll('.world')].map(el => ({
+      el, lens: el.querySelector('.lens'), base: el.classList.contains('soon') ? .42 : 1, power: 0, open: 0, hot: 0, over: false, grow: 1, x: 0, y: 0, r: 0 }));
+    const rc = document.getElementById('rings'), rg = rc.getContext('webgl', { alpha: true, antialias: false });
+    let drawRings = () => {}, sizeRings = () => {}, rk = 1, ringsOk = false;
+    if (rg) {
+      const g = rg, prog = g.createProgram();
+      const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(prog, s); };
+      sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+      sh(g.FRAGMENT_SHADER, `precision highp float;
+        uniform vec4 w[5]; uniform vec2 k[5]; uniform float t,H; uniform sampler2D grain;
+        float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
+        float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.;a*=.5;}return v;}
+        vec4 ring(vec2 c,float r,float pw,float s,float u){
+          vec2 v=vec2(gl_FragCoord.x,H-gl_FragCoord.y)-c; float l=length(v);
+          if(r<2.||l>r+u*.6||l<r-u*.34)return vec4(0.);
+          float d=(l-r)/u;                       // distance from the rim, in portal widths
+          float a=t*.55+s-max(d,0.)*2.6;         // fire is dragged round the rim
+          float C=cos(a),S=sin(a); vec2 q=mat2(C,-S,S,C)*(v/l);
+          float n=fbm(q*3.4+vec2(s*7.,-t*.25)+20.);
+          float m=fbm(q*9.+vec2(-t*.5,s*3.)+40.);
+          float o=max(d,0.), i=max(-d,0.);
+          float reach=.05+.34*n*n*(.55+.9*pw);
+          float tongue=smoothstep(.12,.95,(n*.75+m*.65)*1.15-o/reach)*smoothstep(.09,.0,i);
+          float wire=exp(-abs(d+.004)*(95.-25.*m))*(.55+.75*m);
+          float glow=.30*exp(-o*7.5)*step(0.,d)+.24*exp(-i*13.)*step(d,0.);
+          vec3 c1=mix(vec3(.62,.10,.02),vec3(1.,.42,.09),tongue);
+          c1=mix(c1,vec3(1.,.76,.40),smoothstep(.55,1.,tongue)*.7);
+          vec3 col=c1*tongue*.85+vec3(1.,.72,.42)*wire*1.35+vec3(1.,.33,.07)*glow;
+          return vec4(col*pw,min(1.,(tongue*.7+wire+glow*.35)*pw));
+        }
+        void main(){vec4 c=ring(w[0].xy,w[0].z,w[0].w,k[0].x,k[0].y)+ring(w[1].xy,w[1].z,w[1].w,k[1].x,k[1].y)+ring(w[2].xy,w[2].z,w[2].w,k[2].x,k[2].y)+ring(w[3].xy,w[3].z,w[3].w,k[3].x,k[3].y)+ring(w[4].xy,w[4].z,w[4].w,k[4].x,k[4].y);
+          gl_FragColor=vec4(min(c.rgb,vec3(1.)),min(c.a,1.));}`);
+      g.linkProgram(prog);
+      if (g.getProgramParameter(prog, g.LINK_STATUS)) {
+        ringsOk = true; g.useProgram(prog);
+        g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+        g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+        const at = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+        g.bindTexture(g.TEXTURE_2D, g.createTexture());
+        g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, 256, 256, 0, g.LUMINANCE, g.UNSIGNED_BYTE, Uint8Array.from({ length: 65536 }, () => Math.random() * 256));
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+        const uw = g.getUniformLocation(prog, 'w[0]'), uk = g.getUniformLocation(prog, 'k[0]'), ut = g.getUniformLocation(prog, 't'), uh = g.getUniformLocation(prog, 'H');
+        sizeRings = () => { rk = Math.min(devicePixelRatio || 1, 1.5); rc.width = innerWidth * rk; rc.height = innerHeight * rk; g.viewport(0, 0, rc.width, rc.height); };
+        drawRings = t => {
+          const w = [], k = [];
+          worlds.forEach((o, i) => { w.push(o.x * rk, o.y * rk, o.r * rk, o.power); k.push(i * 2.1, o.size * rk); });
+          g.uniform4fv(uw, w); g.uniform2fv(uk, k); g.uniform1f(ut, t % 3600); g.uniform1f(uh, rc.height);
+          g.drawArrays(g.TRIANGLES, 0, 3);
+        };
+      }
+    }
+    if (!ringsOk) root.classList.add('noring');
+    const place = o => {   // where each portal is right now, so its fire follows it
+      const b = o.el.getBoundingClientRect(), n = o.lens;
+      o.size = n.offsetWidth; o.r = o.size / 2 * o.open * o.grow;
+      o.x = b.left + (n.offsetLeft - o.el.offsetLeft) + o.size / 2; o.y = b.top + (n.offsetTop - o.el.offsetTop) + o.size / 2;
+      n.style.setProperty('--o', (o.open * o.grow).toFixed(4));
+    };
+
+    /* ---------- Going in and out (the address gets #worlds, so Back works) ---------- */
+    let inside = false, since = 0, leaving = null;
+    const parts = [document.querySelector('main'), document.querySelector('.worlds')];
+    const go = first => {
+      const want = location.hash === '#worlds';
+      if (want === inside && !first) return;
+      inside = want; since = performance.now(); root.classList.toggle('in', inside);
+      parts[0].inert = inside; parts[1].inert = !inside;
+      for (const o of worlds) { o.open = still && inside ? 1 : 0; o.power = still ? o.base : 0; o.grow = 1; o.lit = false; }
+      if (still) stillRings();
+      if (inside) { parts[1].scrollTop = 0; if (!first) document.getElementById('pick').focus({ preventScroll: true }); }
+      else if (!first) document.querySelector('.book').focus({ preventScroll: true });
+    };
+    const stillRings = () => { worlds.forEach(place); drawRings(8); };
+    document.querySelector('.home').addEventListener('click', e => { e.preventDefault(); location.hash = ''; });
+    for (const o of worlds) {
+      o.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') o.over = true; });
+      o.el.addEventListener('pointerleave', () => { o.over = false; });
+      o.el.addEventListener('focus', () => { o.over = o.el.matches(':focus-visible'); });
+      o.el.addEventListener('blur', () => { o.over = false; });
+      o.el.addEventListener('click', e => {
+        o.hot = 1;
+        if (!o.el.href || still || e.metaKey || e.ctrlKey || e.shiftKey || e.button || leaving) return;
+        e.preventDefault(); leaving = o; o.left = performance.now();   // fly through the portal, then open the page
+        o.el.classList.add('go'); root.classList.add('leaving');
+        setTimeout(() => { location.href = o.el.href; }, 980);
+      });
+    }
+    addEventListener('pageshow', e => { if (e.persisted && leaving) {   // came back with the browser's Back button
+      leaving.el.classList.remove('go'); leaving.over = false; leaving = null; root.classList.remove('leaving'); go(true); } });
+
+    /* ---------- Embers: drifting up, trailing the pointer, bursting on tap ---------- */
+    const cv = document.getElementById('embers'), cx = cv.getContext('2d');
+    const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+    { const g = dot.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      r.addColorStop(0, '#fff2d8'); r.addColorStop(.18, '#ffc070'); r.addColorStop(.42, '#ff6a1a66'); r.addColorStop(1, '#ff4d0000');
+      g.fillStyle = r; g.fillRect(0, 0, 32, 32); }
+    const bits = [];
+    const add = (x, y, vx, vy, life, size) => { if (bits.length < 320) bits.push({ x, y, vx, vy, life, age: 0, size, w: Math.random() * 6.3 }); };
+    const burst = (x, y, n) => { for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, v = 60 + Math.random() * 300;
+      add(x, y, Math.cos(a) * v, Math.sin(a) * v - 90, .7 + Math.random() * 1.1, 5 + Math.random() * 9); } };
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0);
+      cx.globalCompositeOperation = 'lighter'; sizeFire(); sizeRings(); if (still) { drawFire(8); stillRings(); }
+    };
+    size(); addEventListener('resize', size);
+    if (still) parts[1].addEventListener('scroll', stillRings, { passive: true });
+
+    go(true); addEventListener('hashchange', () => go());
+    if (!still) {
+      let last = 0, due = 0, aim = 0.5, pull = 0, tx = 0, ty = 0, rx = 0, ry = 0, trail = 0;
+      const logoBurst = () => {
+        const b = mark.getBoundingClientRect(); heat.flare = 1;
+        for (let i = 0; i < 6; i++) burst(b.left + b.width * (.1 + .8 * Math.random()), b.top + b.height * (.2 + .6 * Math.random()), 18);
+      };
+      addEventListener('pointermove', e => {
+        aim = e.clientX / innerWidth; pull = 1;
+        ty = (aim - .5) * 14; tx = (.5 - e.clientY / innerHeight) * 10;
+        if (e.timeStamp - trail > 22) { trail = e.timeStamp;
+          add(e.clientX, e.clientY, Math.random() * 50 - 25, -30 - Math.random() * 60, .6 + Math.random() * .7, 4 + Math.random() * 7); }
+      }, { passive: true });
+      addEventListener('pointerdown', e => {
+        aim = e.clientX / innerWidth; pull = 1;
+        if (mark.contains(e.target) || e.target.closest('.book')) logoBurst();
+        else { heat.flare = Math.max(heat.flare, .45); burst(e.clientX, e.clientY, 34); }
+      }, { passive: true });
+      const rest = () => { pull = 0; tx = ty = 0; };
+      addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') rest(); });
+      addEventListener('pointercancel', rest);
+      document.documentElement.addEventListener('pointerleave', rest);
+      setTimeout(() => { if (!inside) logoBurst(); }, 650);   // the logo catches fire as it arrives
+
+      const frame = now => {
+        const dt = Math.min(.05, (now - last) / 1000 || 0), t = now / 1000; last = now;
+        const ease = 1 - Math.exp(-dt * 5);
+        heat.x += (aim - heat.x) * ease; heat.near += (pull - heat.near) * ease; heat.flare *= Math.exp(-dt * 1.7);
+        rx += (tx + Math.sin(t * .7) * 1.6 - rx) * ease; ry += (ty + Math.sin(t * .5) * 3 - ry) * ease;
+        mark.style.setProperty('--rx', rx.toFixed(2) + 'deg'); mark.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        mark.style.setProperty('--s', (1 + heat.flare * .05).toFixed(4));
+        if (!inside || now - since < 1300) drawFire(t);   // hidden in the menu, so not drawn there
+        if (inside || now - since < 600) {
+          worlds.forEach((o, i) => {
+            const p = Math.max(0, Math.min(1, (now - since - 260 - [240, 110, 0, 170, 320][i]) / 1050)), q = p - 1;
+            if (inside) o.open = p ? 1 + 2.1 * q * q * q + 1.1 * q * q : 0;   // springs open, a touch past its size
+            o.hot *= Math.exp(-dt * 2.2);
+            const target = inside ? o.base + (o.over ? .55 : 0) + o.hot * .8 + (p < 1 ? .5 : 0) : 0;
+            o.power += (target - o.power) * (1 - Math.exp(-dt * 7));
+            if (leaving === o) { const z = Math.min(1, (now - o.left) / 980); o.grow = 1 + (2.5 * Math.hypot(innerWidth, innerHeight) / o.size) * z * z * z; }
+            else if (leaving) o.power *= Math.exp(-dt * 9);
+            place(o);
+            if (p > 0 && inside && !leaving) {   // sparks thrown off the rim
+              o.due = (o.due || 0) + dt * (p < 1 ? 90 : 5 + 13 * o.power * o.power);
+              while (o.due > 1) { o.due--; const a = Math.random() * 6.283, v = (50 + Math.random() * 130) * (p < 1 ? 1.7 : 1);
+                add(o.x + Math.cos(a) * o.r, o.y + Math.sin(a) * o.r, -Math.sin(a) * v + Math.cos(a) * v * .35, Math.cos(a) * v + Math.sin(a) * v * .35, .5 + Math.random() * .9, 2.5 + Math.random() * 5); }
+            }
+          });
+          drawRings(t); rc.style.opacity = inside ? 1 : 0;
+        }
+
+        due += dt * Math.min(26, 10 + innerWidth / 70);
+        while (due > 1) { due--; add(Math.random() * innerWidth, innerHeight * (.82 + Math.random() * .2),
+          Math.random() * 30 - 15, -70 - Math.random() * 130, 2.5 + Math.random() * 3, 3 + Math.random() * 7); }
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = bits.length; i--;) {
+          const b = bits[i]; b.age += dt;
+          if (b.age > b.life) { bits[i] = bits[bits.length - 1]; bits.pop(); continue; }
+          const drag = Math.exp(-dt * 1.1);
+          b.vx = b.vx * drag + Math.sin(t * 2 + b.w) * 34 * dt; b.vy = b.vy * drag - 62 * dt;
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          const k = b.age / b.life;
+          cx.globalAlpha = Math.min(1, k * 12) * (1 - k) * (.75 + .25 * Math.sin(t * 14 + b.w));
+          cx.drawImage(dot, b.x - b.size, b.y - b.size, b.size * 2, b.size * 2);
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
