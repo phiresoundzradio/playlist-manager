@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phire Soundz DJ service</title>
-<meta name="claude:search" content="Website for Phire Soundz, a DJ service with DJ Era NYC and DJ Mika, based in New York and North Carolina and traveling the East Coast. Visitors meet the two DJs, see the kinds of events played, watch mixes, see the states covered, choose a DJ and write a booking email. Elegant dark page with black and white photographs and large serif lettering.">
-<meta name="description" content="Phire Soundz with DJ Era NYC and DJ Mika. Weddings, christenings, anniversaries, birthdays and festivals. Based in New York and North Carolina, traveling the East Coast.">
-<meta name="theme-color" content="#0d0b0a">
+<!-- search and sharing -->
+<title>Wedding and Event DJs in NY and NC | Phire Soundz</title>
+<meta name="description" content="Book DJ Era NYC or DJ Mika for your wedding, christening, anniversary, birthday or festival. Based in New York and North Carolina, traveling the East Coast.">
 <link rel="canonical" href="https://phirehub.com/dj/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phire Hub">
+<meta property="og:url" content="https://phirehub.com/dj/">
 <meta property="og:title" content="Phire Soundz DJ service">
-<meta property="og:description" content="Weddings, christenings, anniversaries, birthdays and festivals along the East Coast, with DJ Era NYC and DJ Mika.">
-<meta property="og:image" content="https://phirehub.com/dj/hero.jpg">
+<meta property="og:description" content="Book DJ Era NYC or DJ Mika for weddings, family celebrations and festivals along the East Coast.">
+<meta property="og:image" content="https://phirehub.com/share-dj.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phire Soundz. DJ Era NYC at the decks">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Phire Soundz DJ service", "serviceType": "DJ for weddings and events", "url": "https://phirehub.com/dj/", "image": "https://phirehub.com/share-dj.jpg", "areaServed": [{"@type": "State", "name": "New York"}, {"@type": "State", "name": "North Carolina"}, {"@type": "Place", "name": "East Coast of the United States"}], "provider": {"@type": "Organization", "@id": "https://phirehub.com/#org", "name": "Phire Hub", "url": "https://phirehub.com/", "logo": "https://phirehub.com/favicon.png", "email": "hello@phirehub.com"}}, {"@type": "Person", "name": "DJ Era NYC", "jobTitle": "DJ and music producer", "sameAs": ["https://www.instagram.com/djeranyc/", "https://www.tiktok.com/@djeranyc"]}, {"@type": "Person", "name": "DJ Mika", "jobTitle": "DJ and radio personality", "sameAs": ["https://www.instagram.com/mikapossieceo/", "https://www.tiktok.com/@mikapossieceo"]}]}</script>
+<!-- /search and sharing -->
+<meta name="claude:search" content="Website for Phire Soundz, a DJ service with DJ Era NYC and DJ Mika, based in New York and North Carolina and traveling the East Coast. Visitors meet the two DJs, see the kinds of events played, watch mixes, see the states covered, choose a DJ and write a booking email. Elegant dark page with black and white photographs and large serif lettering.">
+<meta name="theme-color" content="#0d0b0a">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +109,10 @@ textarea{min-height:96px;resize:vertical}
 .book .btn:hover{background:#3b2a22}
 #sent{border-top:1px solid #8b827d;padding-top:28px}
 #sent p{margin:0 0 18px;max-width:none}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:default}
+#sent:focus{outline:0}
+#sent[data-ok] #text,#sent[data-ok] .again{display:none}
 #sent pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#14100e;margin-bottom:24px}
 
 footer{padding:56px 0 64px}
@@ -123,13 +138,51 @@ footer a{display:inline-block;padding:8px 0}
 }
 @media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr);gap:56px}form{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo img{animation:none}.reel img{transition:none}}
+/* reviews */
+.reviews [hidden]{display:none!important}
+.reviews{border-top:1px solid #ffffff1f;padding:clamp(72px,10vw,150px) 0}
+.score{display:flex;align-items:center;gap:14px;color:#f6f1ed}
+.stars{display:inline-flex;gap:4px;flex:none}
+.stars svg{width:20px;height:20px;fill:none;stroke:#ff9457;stroke-width:1.3;stroke-linejoin:round}
+.stars .on{fill:#ff9457}
+.said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,84px) clamp(28px,8vw,120px);margin-top:clamp(40px,5vw,72px)}
+.said figure{align-self:start}
+.said blockquote{margin:18px 0 16px;color:#f6f1ed;font-size:1.2rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.said figcaption b{display:block;font-weight:500;color:#f6f1ed}
+.said figcaption{overflow-wrap:anywhere}
+.invite{margin-top:24px;max-width:32em}
+.said+.invite{margin-top:clamp(48px,6vw,80px)}
+.reviews .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn.quiet{background:none;color:#f6f1ed;box-shadow:inset 0 0 0 1px #f6f1ed}
+.btn.quiet:hover{background:#f6f1ed;color:#14100e}
+#rv{margin-top:48px;max-width:820px}
+#rv label,#rv legend{color:#b9aea7;font-size:.95rem}
+#rv input,#rv select,#rv textarea{color:#f6f1ed;border-color:#8d8078}
+#rv :is(input,select,textarea):focus{border-color:#ff9457;box-shadow:0 1px 0 #ff9457}
+#rv select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f6f1ed' stroke-width='1.3'/%3E%3C/svg%3E")}
+#rv option{background:#1a1614}
+#rv fieldset{border:0;padding:0}
+.pick{display:flex;align-items:center;margin:6px 0 0 -7px}
+.pick label{position:relative;display:block;padding:7px;cursor:pointer}
+.pick svg{display:block;width:34px;height:34px;fill:none;stroke:#ff9457;stroke-width:1.1;stroke-linejoin:round;transition:fill .15s}
+.pick label:has(~label input:checked) svg,.pick label:has(input:checked) svg{fill:#ff9457}
+@media(hover:hover){.pick:hover svg{fill:#ff945766!important}.pick label:hover~label svg{fill:none!important}}
+#rv .pick input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.pick label:has(:focus-visible){outline:2px solid #ff9457}
+.pick output{margin-left:12px;color:#f6f1ed}
+.trap{position:absolute;left:-9999px}
+#rv .btn{justify-self:start}
+#rv [role=status]:empty{display:none}
+#rvok{margin-top:32px;color:#f6f1ed;font-size:1.2rem}
+@media(max-width:820px){.said{grid-template-columns:minmax(0,1fr)}}
+/* /reviews */
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <nav>
     <a href="/"><img src="logo.png" alt="Phire Hub" width="651" height="410"></a>
-    <a href="#djs">DJs</a><a href="#mixes">Mixes</a><a href="#book">Book</a>
+    <a href="#djs">DJs</a><a href="#mixes">Mixes</a><a href="#reviews">Reviews</a><a href="#book">Book</a>
   </nav>
   <div class="photo"><img src="hero.jpg" alt="DJ Era NYC at the decks, one hand on the record" width="1080" height="1560"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
@@ -189,6 +242,29 @@ footer a{display:inline-block;padding:8px 0}
   </div>
 </section>
 
+<!-- reviews -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="top"><h2>What people say</h2><div class="score" id="rvscore" hidden></div></div>
+    <div class="said" id="rvlist" hidden></div>
+    <p class="invite" id="rvinvite">Did we play your event? Tell us how it went.</p>
+    <div class="acts"><button class="btn" type="button" id="rvopen" aria-expanded="false" aria-controls="rv">Leave a review</button><button class="btn quiet" type="button" id="rvmore" hidden>Show all reviews</button></div>
+    <form id="rv" hidden>
+      <fieldset class="full"><legend>Your rating</legend><div class="pick" id="rvpick"></div></fieldset>
+      <label>Your name, as you'd like it shown<input name="name" autocomplete="name" maxlength="60" required></label>
+      <label>Your email, which stays private<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Occasion<select name="kind" required><option value=""></option><option>Wedding</option><option>Christening</option><option>Anniversary</option><option>Birthday</option><option>Festival</option><option>Something else</option></select></label>
+      <label>Who played<select name="dj" required><option value=""></option><option>DJ Era NYC</option><option>DJ Mika</option><option>Both DJs</option></select></label>
+      <label class="full">How was it?<textarea name="text" maxlength="1200" required></textarea></label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="full">We read each review before it goes up, to keep out spam. Your name, rating and words will show here.</p>
+      <button class="btn" type="submit">Send review</button>
+      <p class="full" id="rvsay" role="status"></p>
+    </form>
+    <p id="rvok" role="status" tabindex="-1" hidden>Thank you. We've got your review, and it will show here once we've read it.</p>
+  </div>
+</section>
+<!-- /reviews -->
 <section class="where" id="where">
   <div class="wrap">
     <div>
@@ -227,18 +303,21 @@ footer a{display:inline-block;padding:8px 0}
       <p>Send us the details and we'll write back about the music, the travel and the price. You can also email <a href="mailto:hello@phirehub.com">hello@phirehub.com</a>.</p>
     </div>
     <form id="form">
-      <label>Your name<input id="name" autocomplete="name" required></label>
+      <label>Your name<input id="name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email<input id="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Phone, if you'd like a call<input id="phone" type="tel" autocomplete="tel" maxlength="40"></label>
       <label>Event date<input id="date" type="date" required></label>
       <label>Occasion<select id="kind" required><option value=""></option><option>Wedding</option><option>Christening</option><option>Anniversary</option><option>Birthday</option><option>Festival</option><option>Something else</option></select></label>
       <label>Guests<select id="size"><option value="">Not sure yet</option><option>Under 50</option><option>50 to 150</option><option>150 to 500</option><option>More than 500</option></select></label>
       <label class="full">Which DJ<select id="dj"><option>Either is fine</option><option>DJ Era NYC</option><option>DJ Mika</option></select></label>
-      <label class="full">City and state<input id="place" autocomplete="off" required></label>
-      <label class="full">Anything you'd like us to know<textarea id="notes"></textarea></label>
-      <button class="btn" type="submit">Write the email</button>
-      <div class="full" id="sent" role="status" hidden>
-        <p>Your email app should open with this message, ready to send. If it doesn't, copy it and send it to hello@phirehub.com.</p>
+      <label class="full">City and state<input id="place" autocomplete="off" maxlength="150" required></label>
+      <label class="full">Anything you'd like us to know<textarea id="notes" maxlength="3000"></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="go">Send request</button>
+      <div class="full" id="sent" role="status" tabindex="-1" hidden>
+        <p id="word"></p>
         <pre id="text"></pre>
-        <button class="btn" type="button" id="copy">Copy the message</button>
+        <p class="again"><button class="btn" type="button" id="copy">Copy the message</button></p>
       </div>
     </form>
   </div>
@@ -273,20 +352,33 @@ footer a{display:inline-block;padding:8px 0}
     seen.observe(hero);
   }
 
-  /* Booking email */
+  /* Booking request, sent by the phire-requests Worker */
   for (const a of document.querySelectorAll('[data-kind]')) a.addEventListener('click', () => { $('kind').value = a.dataset.kind; });
   for (const a of document.querySelectorAll('[data-dj]')) a.addEventListener('click', () => { $('dj').value = a.dataset.dj; });
-  const now = new Date(), two = n => String(n).padStart(2, '0'), ids = ['name', 'date', 'kind', 'size', 'place', 'notes', 'dj'];
+  const now = new Date(), two = n => String(n).padStart(2, '0'), ids = ['name', 'date', 'kind', 'size', 'place', 'notes', 'dj', 'email', 'phone'];
   $('date').min = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
   const hot = window.claude?.hot;   // keeps a half-written form when the preview updates
   $('form').addEventListener('input', () => hot?.snapshot?.(() => ids.map(i => $(i).value)));
   hot?.ready?.(d => { if (Array.isArray(d)) d.forEach((v, i) => { if (v) $(ids[i]).value = v; }); });
-  $('form').addEventListener('submit', e => {
+  let opened = Date.now();
+  $('form').addEventListener('submit', async e => {
     e.preventDefault();
     const v = i => $(i).value.trim(), day = new Date(v('date') + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-    const body = ['Hi Phire Soundz,', '', 'I\'d like to ask about a DJ for my event.', '', 'DJ: ' + v('dj'), 'Occasion: ' + v('kind'), 'Date: ' + day, 'Where: ' + v('place'), 'Guests: ' + (v('size') || 'Not sure yet'), ...(v('notes') ? ['', v('notes')] : []), '', v('name')].join('\n');
-    $('text').textContent = body; $('sent').hidden = false; $('copy').textContent = 'Copy the message';
-    location.href = 'mailto:hello@phirehub.com?subject=' + encodeURIComponent(`DJ request: ${v('kind')}, ${day}`) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    const body = ['Hi Phire Soundz,', '', 'I\'d like to ask about a DJ for my event.', '', 'DJ: ' + v('dj'), 'Occasion: ' + v('kind'), 'Date: ' + day, 'Where: ' + v('place'), 'Guests: ' + (v('size') || 'Not sure yet'), ...(v('notes') ? ['', v('notes')] : []), '', v('name'), v('email'), ...(v('phone') ? [v('phone')] : [])].join('\n');
+    const say = (ok, word) => { $('word').textContent = word; $('sent').toggleAttribute('data-ok', ok); $('text').textContent = body; $('copy').textContent = 'Copy the message'; $('sent').hidden = false; $('sent').focus({ preventScroll: true }); $('sent').scrollIntoView({ block: 'nearest' }); };
+    const go = $('go'); if (go.disabled) return;
+    go.disabled = true; go.textContent = 'Sending'; $('sent').hidden = true;
+    const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 20000);
+    let r = {}, code = 0;
+    try {
+      const res = await fetch('https://requests.phirehub.com/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'dj', name: v('name'), email: v('email'), phone: v('phone'), dj: v('dj'), kind: v('kind'), date: day, place: v('place'), size: v('size') || 'Not sure yet', notes: v('notes'), website: v('website'), took: Date.now() - opened }), signal: stop.signal });
+      code = res.status; r = await res.json();
+    } catch {} finally { clearTimeout(clock); go.disabled = false; go.textContent = 'Send request'; }
+    if (code === 200 && r.ok) { say(true, 'Your request is sent. We\'ll write back to ' + v('email') + '.'); $('form').reset(); opened = Date.now(); }
+    else if (r.error === 'email') { say(false, 'That email address doesn\'t look right, so your request was not sent. Please check it and send again.'); $('email').focus(); }
+    else if (r.error === 'too_many') say(false, 'Your request was not sent, because several came in at once. Wait a minute and send it again, or email it to hello@phirehub.com.');
+    else if (!code) say(false, 'We couldn\'t confirm that your request went through. Check your connection and try again, or copy the message below and email it to hello@phirehub.com.');
+    else say(false, 'Sorry, your request was not sent. Try again, or copy the message below and email it to hello@phirehub.com.');
   });
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('text').textContent); $('copy').textContent = 'Copied'; }
@@ -294,5 +386,51 @@ footer a{display:inline-block;padding:8px 0}
   };
 }
 </script>
+<!-- reviews script -->
+<script>
+{
+  const API = 'https://reviews.phirehub.com/reviews', $ = id => document.getElementById(id), form = $('rv');
+  const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"${on ? ' class="on"' : ''}><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg>`;
+  const row = n => { const s = document.createElement('span'); s.className = 'stars'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} out of 5 stars`); s.innerHTML = [1, 2, 3, 4, 5].map(i => star(i <= Math.round(n))).join(''); return s; };
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+  /* Approved reviews. If they can't be fetched, the invitation stays as it is. */
+  const show = ({ count, average, reviews }) => {
+    if (!count) { $('rvinvite').textContent += ' Yours could be the first review here.'; return; }
+    const first = 4, list = $('rvlist');
+    $('rvscore').append(row(average), make('span', `${Number(average).toFixed(1)} out of 5, from ${count} ${count === 1 ? 'review' : 'reviews'}`));
+    const add = r => {
+      const f = document.createElement('figure'), when = new Date(r.created).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const about = [r.kind === 'Something else' ? '' : r.kind, r.dj === 'Both DJs' ? 'DJ Era NYC and DJ Mika' : r.dj, when].filter(Boolean).join(', ');
+      f.append(row(r.stars), make('blockquote', r.text), make('figcaption', about));
+      f.lastChild.prepend(make('b', r.name));
+      list.append(f);
+    };
+    reviews.slice(0, first).forEach(add);
+    if (reviews.length > first) { $('rvmore').hidden = false; $('rvmore').onclick = () => { $('rvmore').hidden = true; reviews.slice(first).forEach(add); }; }
+    $('rvscore').hidden = list.hidden = false;
+  };
+  fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(show).catch(() => {});
+
+  /* Leave a review */
+  $('rvpick').innerHTML = [1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="stars" value="${i}" aria-label="${i} ${i === 1 ? 'star' : 'stars'}" required>${star(false)}</label>`).join('') + '<output aria-hidden="true"></output>';
+  $('rvpick').addEventListener('change', e => { $('rvpick').lastChild.textContent = `${e.target.value} out of 5`; });
+  let opened = 0;
+  $('rvopen').onclick = () => { form.hidden = false; $('rvopen').hidden = true; $('rvopen').setAttribute('aria-expanded', 'true'); opened = Date.now(); form.querySelector('input').focus(); };
+  const why = { email: 'That email address doesn\'t look right. Please check it.', too_many: 'We\'re getting a lot of reviews right now. Please try again in an hour.' };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = form.querySelector('[type=submit]'), d = Object.fromEntries(new FormData(form));
+    d.stars = Number(d.stars); d.took = Date.now() - opened;
+    b.disabled = true; b.textContent = 'Sending'; $('rvsay').textContent = '';
+    let error = 'send';
+    try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); error = r.ok ? '' : (await r.json()).error; } catch {}
+    b.disabled = false; b.textContent = 'Send review';
+    if (error) { $('rvsay').textContent = why[error] || 'Your review didn\'t send. Please try again, or email it to hello@phirehub.com.'; return; }
+    form.hidden = $('rvinvite').hidden = true; form.reset(); $('rvok').hidden = false; $('rvok').focus();
+  });
+}
+</script>
+<!-- /reviews script -->
 </body>
 </html>

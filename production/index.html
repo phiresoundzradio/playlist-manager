@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phire Soundz Production</title>
+<!-- search and sharing -->
+<title>Beats and Full Album Production | Phire Soundz</title>
 <meta name="description" content="Beat production and full project builds with DJ Era NYC. One beat for your song, or a whole EP or album built start to finish.">
-<meta name="theme-color" content="#0d0b0a">
 <link rel="canonical" href="https://phirehub.com/production/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phire Hub">
+<meta property="og:url" content="https://phirehub.com/production/">
 <meta property="og:title" content="Phire Soundz Production">
-<meta property="og:description" content="Beats and full project builds with DJ Era NYC.">
-<meta property="og:image" content="https://phirehub.com/production/hero-keys.jpg">
+<meta property="og:description" content="Beats for your song, and whole EPs and albums built start to finish, with DJ Era NYC.">
+<meta property="og:image" content="https://phirehub.com/share-production.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phire Soundz Production. DJ Era NYC at work in the studio">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Phire Soundz Production", "serviceType": "Beat and music production", "url": "https://phirehub.com/production/", "image": "https://phirehub.com/share-production.jpg", "provider": {"@type": "Organization", "@id": "https://phirehub.com/#org", "name": "Phire Hub", "url": "https://phirehub.com/", "logo": "https://phirehub.com/favicon.png", "email": "hello@phirehub.com"}}]}</script>
+<!-- /search and sharing -->
+<meta name="theme-color" content="#0d0b0a">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +106,10 @@ textarea{min-height:96px;resize:vertical}
 .book .btn:hover{background:#3b2a22}
 #sent{border-top:1px solid #8b827d;padding-top:28px}
 #sent p{margin:0 0 18px;max-width:none}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:default}
+#sent:focus{outline:0}
+#sent[data-ok] #text,#sent[data-ok] .again{display:none}
 #sent pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#14100e;margin-bottom:24px}
 
 footer{padding:56px 0 64px}
@@ -201,18 +216,21 @@ footer a{display:inline-block;padding:8px 0}
       <p>Send us the idea, even if it's rough. We'll write back about the sound, the timing and the price. You can also email <a href="mailto:hello@phirehub.com">hello@phirehub.com</a>.</p>
     </div>
     <form id="form">
-      <label>Your name<input id="name" autocomplete="name" required></label>
-      <label>Artist name, if you use one<input id="artist" autocomplete="off"></label>
+      <label>Your name<input id="name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email<input id="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Artist name, if you use one<input id="artist" autocomplete="off" maxlength="100"></label>
+      <label>Phone, if you'd like a call<input id="phone" type="tel" autocomplete="tel" maxlength="40"></label>
       <label>What you need<select id="need" required><option value=""></option><option>A beat</option><option>A full project</option><option>Not sure yet</option></select></label>
       <label>How many songs<select id="songs"><option value="">Not sure yet</option><option>One</option><option>2 to 6, like an EP</option><option>7 or more, like an album</option></select></label>
-      <label class="full">Artists or songs with the sound you want<input id="sound" autocomplete="off" required></label>
-      <label class="full">Link to a demo or your music<input id="link" inputmode="url" autocapitalize="off" autocomplete="off"></label>
-      <label class="full">Anything else, like a release date<textarea id="notes"></textarea></label>
-      <button class="btn" type="submit">Write the email</button>
-      <div class="full" id="sent" role="status" hidden>
-        <p>Your email app should open with this message, ready to send. If it doesn't, copy it and send it to hello@phirehub.com.</p>
+      <label class="full">Artists or songs with the sound you want<input id="sound" autocomplete="off" maxlength="300" required></label>
+      <label class="full">Link to a demo or your music<input id="link" maxlength="500" inputmode="url" autocapitalize="off" autocomplete="off"></label>
+      <label class="full">Anything else, like a release date<textarea id="notes" maxlength="3000"></textarea></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="go">Send request</button>
+      <div class="full" id="sent" role="status" tabindex="-1" hidden>
+        <p id="word"></p>
         <pre id="text"></pre>
-        <button class="btn" type="button" id="copy">Copy the message</button>
+        <p class="again"><button class="btn" type="button" id="copy">Copy the message</button></p>
       </div>
     </form>
   </div>
@@ -287,14 +305,27 @@ footer a{display:inline-block;padding:8px 0}
     new ResizeObserver(size).observe(box); size(); addEventListener('scroll', scroll, { passive: true });
   }
 
-  /* The email */
+  /* The request, sent by the phire-requests Worker */
   for (const a of document.querySelectorAll('[data-need]')) a.addEventListener('click', () => { $('need').value = a.dataset.need; });
-  $('form').addEventListener('submit', e => {
+  let opened = Date.now();
+  $('form').addEventListener('submit', async e => {
     e.preventDefault();
     const v = i => $(i).value.trim(), row = (k, i) => v(i) ? [k + ': ' + v(i)] : [];
-    const body = ['Hi Phire Soundz,', '', 'I\'d like to talk about some music.', '', 'What I need: ' + v('need'), 'Songs: ' + (v('songs') || 'Not sure yet'), 'The sound I want: ' + v('sound'), ...row('My music', 'link'), ...(v('notes') ? ['', v('notes')] : []), '', v('name') + (v('artist') ? ` (${v('artist')})` : '')].join('\n');
-    $('text').textContent = body; $('sent').hidden = false; $('copy').textContent = 'Copy the message';
-    location.href = 'mailto:hello@phirehub.com?subject=' + encodeURIComponent(`Production request: ${v('need')}, ${v('artist') || v('name')}`) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    const body = ['Hi Phire Soundz,', '', 'I\'d like to talk about some music.', '', 'What I need: ' + v('need'), 'Songs: ' + (v('songs') || 'Not sure yet'), 'The sound I want: ' + v('sound'), ...row('My music', 'link'), ...(v('notes') ? ['', v('notes')] : []), '', v('name') + (v('artist') ? ` (${v('artist')})` : ''), v('email'), ...(v('phone') ? [v('phone')] : [])].join('\n');
+    const say = (ok, word) => { $('word').textContent = word; $('sent').toggleAttribute('data-ok', ok); $('text').textContent = body; $('copy').textContent = 'Copy the message'; $('sent').hidden = false; $('sent').focus({ preventScroll: true }); $('sent').scrollIntoView({ block: 'nearest' }); };
+    const go = $('go'); if (go.disabled) return;
+    go.disabled = true; go.textContent = 'Sending'; $('sent').hidden = true;
+    const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 20000);
+    let r = {}, code = 0;
+    try {
+      const res = await fetch('https://requests.phirehub.com/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: 'production', name: v('name'), email: v('email'), phone: v('phone'), artist: v('artist'), need: v('need'), songs: v('songs') || 'Not sure yet', sound: v('sound'), link: v('link'), notes: v('notes'), website: v('website'), took: Date.now() - opened }), signal: stop.signal });
+      code = res.status; r = await res.json();
+    } catch {} finally { clearTimeout(clock); go.disabled = false; go.textContent = 'Send request'; }
+    if (code === 200 && r.ok) { say(true, 'Your request is sent. We\'ll write back to ' + v('email') + '.'); $('form').reset(); opened = Date.now(); }
+    else if (r.error === 'email') { say(false, 'That email address doesn\'t look right, so your request was not sent. Please check it and send again.'); $('email').focus(); }
+    else if (r.error === 'too_many') say(false, 'Your request was not sent, because several came in at once. Wait a minute and send it again, or email it to hello@phirehub.com.');
+    else if (!code) say(false, 'We couldn\'t confirm that your request went through. Check your connection and try again, or copy the message below and email it to hello@phirehub.com.');
+    else say(false, 'Sorry, your request was not sent. Try again, or copy the message below and email it to hello@phirehub.com.');
   });
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('text').textContent); $('copy').textContent = 'Copied'; }

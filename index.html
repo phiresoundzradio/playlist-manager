@@ -3,13 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phire Hub — Your source for everything Phire</title>
-<meta name="description" content="Phire Hub — your source for everything Phire.">
-<meta name="theme-color" content="#0c0604">
-<link rel="icon" type="image/png" href="favicon.png">
+<!-- search and sharing -->
+<title>Phire Hub | DJs, music production and radio</title>
+<meta name="description" content="Your source for everything Phire: book a DJ, get beats and full projects made, and find Phire Soundz Radio.">
+<link rel="canonical" href="https://phirehub.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phire Hub">
+<meta property="og:url" content="https://phirehub.com/">
 <meta property="og:title" content="Phire Hub">
 <meta property="og:description" content="Your source for everything Phire.">
-<meta property="og:image" content="https://phirehub.com/logo.png">
+<meta property="og:image" content="https://phirehub.com/share-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Phire Hub logo glowing over firelight">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://phirehub.com/#site", "name": "Phire Hub", "url": "https://phirehub.com/", "publisher": {"@id": "https://phirehub.com/#org"}}, {"@type": "Organization", "@id": "https://phirehub.com/#org", "name": "Phire Hub", "url": "https://phirehub.com/", "logo": "https://phirehub.com/favicon.png", "email": "hello@phirehub.com"}]}</script>
+<!-- /search and sharing -->
+<meta name="theme-color" content="#0c0604">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Hanken+Grotesk:wght@400;500&display=swap">
@@ -62,13 +74,18 @@
   .book:hover,.book:focus-visible{background:#ffb37a}
   .book+.contact{margin-top:16px}
   @media (max-height:520px){.book{margin-top:10px;padding:9px 24px}.book+.contact{margin-top:8px}.mark{width:min(50vw,58vh)}main{padding:12px 24px}.rule{margin:12px 0 8px}.contact{margin-top:12px}footer{padding-bottom:10px}}
-  /* ---------- The worlds: three portals ringed in fire ---------- */
+  /* ---------- The worlds: portals in deep space ---------- */
   main,footer{transition:opacity .5s,transform .9s cubic-bezier(.5,0,.2,1),visibility 0s}
   .in main,.in footer{opacity:0;visibility:hidden;transition:opacity .45s,transform .9s cubic-bezier(.5,0,.2,1),visibility 0s .9s}
   .in main{transform:scale(1.7)}
   #fire{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity 1.2s}
-  .in #fire{transform:translateY(70%);opacity:0}
-  #rings{z-index:4}
+  .in #fire{transform:translateY(60%);opacity:0}
+  /* deep space sits behind the menu; each portal is a round window onto another place */
+  #space{z-index:1;opacity:0;transition:opacity .9s;background:#04050b url(space.jpg) center/cover}
+  .in #space{opacity:1}
+  .in body::after,.in #embers{opacity:0}
+  #stars{z-index:1;opacity:0;transition:opacity .5s}
+  .in #stars{opacity:1}
   .worlds{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden auto;overscroll-behavior:contain;
     padding:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
     font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -79,20 +96,22 @@
   h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-variation-settings:"opsz" 26;font-weight:400;color:#f6f1ed;letter-spacing:-.015em}
   h2{font-size:clamp(1.55rem,2.9vw,2.5rem);line-height:1.15;outline:0;text-align:center}
   .row{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,60px);padding:clamp(20px,4vh,44px) 24px}
-  .world{--d:min(13vw,36vh,235px);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
+  .world{--d:min(13.5vw,36vh,240px);position:relative;top:var(--y,0);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
   .world.mid{--d:min(16vw,42vh,300px)}
   .world.main{--d:min(20.5vw,52vh,390px)}
-  .lens{width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));will-change:transform}
+  .lens{width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));}
   .lens img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
-  .noring .lens{box-shadow:0 0 0 2px #ff9457,0 0 34px #ff6a1a88}
-  .text{transition:opacity .4s}
+  .gl .lens{overflow:visible;background:none}.gl .lens img{opacity:0}
+  .nogl .lens{box-shadow:0 0 0 1px #cfe0ff88,0 0 40px #6f9cff55}
+  .text{transition:opacity .4s}.in .text,.in .tube,.in h2{text-shadow:0 0 14px #04050bcc,0 1px 4px #04050bb3}.world p{color:#ece7ee}
   h3{font-size:clamp(1.15rem,1.65vw,1.7rem);line-height:1.15;margin-top:clamp(24px,4.4vh,44px);transition:color .3s}
   .mid h3{font-size:clamp(1.25rem,1.9vw,2rem)}
   .main h3{font-size:clamp(1.6rem,2.5vw,2.4rem)}
   .world p{margin-top:8px;font-size:1.02rem;line-height:1.45;max-width:17em;margin-inline:auto;text-wrap:balance}
   .soon .lens img{filter:brightness(.62)}
+  @media (min-width:901px),(orientation:landscape){.world:nth-child(1){--y:-5vh}.world:nth-child(2){--y:4vh}.world:nth-child(3){--y:-2.5vh}.world:nth-child(4){--y:5vh}.world:nth-child(5){--y:-4vh}}
   a.world:hover .lens img,a.world:focus-visible .lens img{transform:scale(1.12)}
-  a.world:hover h3,a.world:focus-visible h3{color:#ff9457}
+  a.world:hover h3,a.world:focus-visible h3{color:#ffc79c}
   a.world:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .tube{justify-self:center;display:flex;align-items:center;gap:11px;padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;transition:color .3s}
   .tube::before{content:"";flex:none;border-left:9px solid #ff9457;border-block:5.5px solid transparent}
@@ -128,7 +147,8 @@
 <body>
   <canvas id="fire" aria-hidden="true"></canvas>
   <canvas id="embers" aria-hidden="true"></canvas>
-  <canvas id="rings" aria-hidden="true"></canvas>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <main>
     <a class="mark" href="#worlds" aria-label="Enter Phire Hub">
       <div class="glow" aria-hidden="true"></div>
@@ -155,7 +175,7 @@
         <div class="text"><h3>Music production</h3><p>Beats and full projects</p></div>
       </a>
       <a class="world main" href="/dj/">
-        <div class="lens"><img src="world-dj.jpg" alt="" width="720" height="720"></div>
+        <div class="lens"><img src="world-dj-2.jpg" alt="" width="720" height="720"></div>
         <div class="text"><h3>Book a DJ</h3><p>DJ Era NYC and DJ Mika</p></div>
       </a>
       <a class="world mid" href="/phiresoundzradio/">
@@ -233,63 +253,110 @@
       }
     }
 
-    /* ---------- Rings of fire around the portals ---------- */
-    const root = document.documentElement, worlds = [...document.querySelectorAll('.world')].map(el => ({
-      el, lens: el.querySelector('.lens'), base: el.classList.contains('soon') ? .42 : 1, power: 0, open: 0, hot: 0, over: false, grow: 1, x: 0, y: 0, r: 0 }));
-    const rc = document.getElementById('rings'), rg = rc.getContext('webgl', { alpha: true, antialias: false });
-    let drawRings = () => {}, sizeRings = () => {}, rk = 1, ringsOk = false;
-    if (rg) {
-      const g = rg, prog = g.createProgram();
+    /* ---------- Deep space: a starry sky, with each portal bending the light around it ---------- */
+    const root = document.documentElement;
+    const hues = [[.72, .58, 1], [.45, .62, 1], [1, .78, .60], [.36, .86, .86], [.86, .92, 1]];   // each place has its own light
+    const worlds = [...document.querySelectorAll('.world')].map((el, i) => ({
+      el, i, lens: el.querySelector('.lens'), base: el.classList.contains('soon') ? .5 : 1, power: 0, open: 0, hot: 0, over: false, zoom: 0, grow: 1, x: 0, y: 0, r: 0 }));
+    const sc = document.getElementById('space'), sg = sc.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+    let drawSpace = () => {}, sizeSpace = () => {}, sk = 1, spaceOk = false, sx = 0, sy = 0;
+    if (sg) {
+      const g = sg, prog = g.createProgram(), N = worlds.length;
       const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(prog, s); };
+      const each = f => worlds.map((_, i) => f(i)).join('');
       sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
       sh(g.FRAGMENT_SHADER, `precision highp float;
-        uniform vec4 w[5]; uniform vec2 k[5]; uniform float t,H; uniform sampler2D grain;
-        float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
-        float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.;a*=.5;}return v;}
-        vec4 ring(vec2 c,float r,float pw,float s,float u){
-          vec2 v=vec2(gl_FragCoord.x,H-gl_FragCoord.y)-c; float l=length(v);
-          if(r<2.||l>r+u*.6||l<r-u*.34)return vec4(0.);
-          float d=(l-r)/u;                       // distance from the rim, in portal widths
-          float a=t*.55+s-max(d,0.)*2.6;         // fire is dragged round the rim
-          float C=cos(a),S=sin(a); vec2 q=mat2(C,-S,S,C)*(v/l);
-          float n=fbm(q*3.4+vec2(s*7.,-t*.25)+20.);
-          float m=fbm(q*9.+vec2(-t*.5,s*3.)+40.);
-          float o=max(d,0.), i=max(-d,0.);
-          float reach=.05+.34*n*n*(.55+.9*pw);
-          float tongue=smoothstep(.12,.95,(n*.75+m*.65)*1.15-o/reach)*smoothstep(.09,.0,i);
-          float wire=exp(-abs(d+.004)*(95.-25.*m))*(.55+.75*m);
-          float glow=.30*exp(-o*7.5)*step(0.,d)+.24*exp(-i*13.)*step(d,0.);
-          vec3 c1=mix(vec3(.62,.10,.02),vec3(1.,.42,.09),tongue);
-          c1=mix(c1,vec3(1.,.76,.40),smoothstep(.55,1.,tongue)*.7);
-          vec3 col=c1*tongue*.85+vec3(1.,.72,.42)*wire*1.35+vec3(1.,.33,.07)*glow;
-          return vec4(col*pw,min(1.,(tongue*.7+wire+glow*.35)*pw));
-        }
-        void main(){vec4 c=ring(w[0].xy,w[0].z,w[0].w,k[0].x,k[0].y)+ring(w[1].xy,w[1].z,w[1].w,k[1].x,k[1].y)+ring(w[2].xy,w[2].z,w[2].w,k[2].x,k[2].y)+ring(w[3].xy,w[3].z,w[3].w,k[3].x,k[3].y)+ring(w[4].xy,w[4].z,w[4].w,k[4].x,k[4].y);
-          gl_FragColor=vec4(min(c.rgb,vec3(1.)),min(c.a,1.));}`);
+        uniform vec4 w[${N}]; uniform vec4 q[${N}]; uniform vec3 hue[${N}]; uniform vec2 res, shift; uniform float t;
+        uniform sampler2D sky; ${each(i => `uniform sampler2D s${i};`)}
+        vec3 seen(vec2 p){return texture2D(sky,(p-.5*res)/max(res.x,res.y)*.86+.5+shift).rgb;}
+        // outside the rim: light from behind is bent round the portal
+        vec2 bend(vec2 p,vec4 a){vec2 v=p-a.xy;float l=length(v)/max(a.z,1.);if(a.z<1.||l<1.||l>2.6)return vec2(0.);
+          return -v*pow(l,-2.6)*smoothstep(2.6,1.1,l)*.96;}
+        vec3 lit(vec2 p,vec4 a,vec3 h){float l=length(p-a.xy)/max(a.z,1.);if(a.z<1.||l>3.)return vec3(0.);
+          vec2 n=(p-a.xy)/max(a.z*l,1.);float side=.55+.45*dot(n,normalize(vec2(-.55,-.83)));
+          float d=l-1.,px=1./a.z;
+          float rim=exp(-abs(d)/(.010+px))*(.25+1.1*side*side);
+          float air=(d>0.?exp(-d*7.)*.30:exp(d*11.)*.42)*(.25+side);
+          return (mix(h,vec3(1.),.55)*rim+h*air)*a.w;}
+        vec2 into(vec2 p,vec4 a,vec4 b){vec2 v=(p-a.xy)/a.z;float s=min(length(v),1.);
+          float f=mix(s,asin(s)*.6366,.5)/max(s,.001);                    // a wide view, squeezed toward the rim
+          return .5+v*f*(.49-.05*b.x)+b.yz*(1.-s*s);}
+        vec3 inside(vec3 c,vec2 p,vec4 a,vec3 h,vec3 back){float s=length(p-a.xy)/a.z;
+          float g=dot(c,vec3(.33));vec3 k=mix(c,g*mix(vec3(1.),h,.75)*1.12,.62);
+          k*=.45+.62*min(a.w,1.15);k*=1.-.45*smoothstep(.55,1.,s);
+          return mix(k,back*1.25,smoothstep(.90,1.,s)*.8);}
+        void main(){
+          vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+          vec2 b=p;${each(i => `b+=bend(p,w[${i}]);`)}
+          vec3 c=seen(b);
+          ${each(i => `{vec4 a=w[${i}];float l=length(p-a.xy);if(a.z>1.&&l<a.z+1.){
+            vec3 back=seen(a.xy-(p-a.xy)*1.6);
+            vec3 k=inside(texture2D(s${i},into(p,a,q[${i}])).rgb,p,a,hue[${i}],back);
+            c=mix(c,k,smoothstep(a.z+.8,a.z-.8,l));}}`)}
+          ${each(i => `c+=lit(p,w[${i}],hue[${i}]);`)}
+          gl_FragColor=vec4(c,1.);}`);
       g.linkProgram(prog);
       if (g.getProgramParameter(prog, g.LINK_STATUS)) {
-        ringsOk = true; g.useProgram(prog);
+        spaceOk = true; g.useProgram(prog);
         g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
         g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
         const at = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
-        g.bindTexture(g.TEXTURE_2D, g.createTexture());
-        g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, 256, 256, 0, g.LUMINANCE, g.UNSIGNED_BYTE, Uint8Array.from({ length: 65536 }, () => Math.random() * 256));
-        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
-        const uw = g.getUniformLocation(prog, 'w[0]'), uk = g.getUniformLocation(prog, 'k[0]'), ut = g.getUniformLocation(prog, 't'), uh = g.getUniformLocation(prog, 'H');
-        sizeRings = () => { rk = Math.min(devicePixelRatio || 1, 1.5); rc.width = innerWidth * rk; rc.height = innerHeight * rk; g.viewport(0, 0, rc.width, rc.height); };
-        drawRings = t => {
-          const w = [], k = [];
-          worlds.forEach((o, i) => { w.push(o.x * rk, o.y * rk, o.r * rk, o.power); k.push(i * 2.1, o.size * rk); });
-          g.uniform4fv(uw, w); g.uniform2fv(uk, k); g.uniform1f(ut, t % 3600); g.uniform1f(uh, rc.height);
+        const u = n => g.getUniformLocation(prog, n);
+        const tex = (unit, name) => { const x = g.createTexture(); g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, x);
+          g.texImage2D(g.TEXTURE_2D, 0, g.RGB, 1, 1, 0, g.RGB, g.UNSIGNED_BYTE, new Uint8Array([4, 5, 11]));
+          g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+          g.uniform1i(u(name), unit); };
+        const put = (unit, img, n, paint) => {   // scaled to a power of two so it stays smooth when shown small
+          const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.drawImage(img, 0, 0, n, n); if (paint) paint(x, n);
+          g.activeTexture(g.TEXTURE0 + unit); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, c);
+          g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (still) setTimeout(() => stillSpace()); };
+        const ready = (img, f) => { if (img.complete && img.naturalWidth) f(); else img.addEventListener('load', f, { once: true }); };
+        const starry = (x, n) => {   // stars are drawn here rather than in the picture, so they stay sharp
+          let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+          x.globalCompositeOperation = 'lighter';
+          for (let i = 0; i < 5200; i++) { const m = Math.pow(rnd(), 7), a = .22 + .78 * rnd(), k = rnd(), z = .55 + m * 1.9;
+            x.fillStyle = k < .62 ? `rgba(226,234,255,${a})` : k < .85 ? `rgba(170,198,255,${a})` : `rgba(255,205,160,${a})`;
+            x.beginPath(); x.arc(rnd() * n, rnd() * n, z, 0, 6.3); x.fill(); }
+          for (let i = 0; i < 34; i++) { const px = rnd() * n, py = rnd() * n, z = 7 + rnd() * 15, c = rnd() < .7 ? '190,212,255' : '255,196,140';
+            const f = x.createRadialGradient(px, py, 0, px, py, z); f.addColorStop(0, `rgba(255,255,255,.95)`); f.addColorStop(.12, `rgba(${c},.6)`); f.addColorStop(.4, `rgba(${c},.10)`); f.addColorStop(1, `rgba(${c},0)`);
+            x.fillStyle = f; x.fillRect(px - z, py - z, z * 2, z * 2); } };
+        tex(0, 'sky'); worlds.forEach((o, i) => tex(i + 1, 's' + i));
+        const sky = new Image(); ready(sky, () => put(0, sky, Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)), starry)); sky.src = 'space.jpg';
+        worlds.forEach((o, i) => { const m = o.lens.querySelector('img'); ready(m, () => put(i + 1, m, 512)); });
+        g.uniform3fv(u('hue[0]'), hues.slice(0, N).flat());
+        const uw = u('w[0]'), uq = u('q[0]'), ur = u('res'), us = u('shift'), ut = u('t');
+        sizeSpace = () => { sk = Math.min(devicePixelRatio || 1, 1.75); sc.width = innerWidth * sk; sc.height = innerHeight * sk; g.viewport(0, 0, sc.width, sc.height); };
+        drawSpace = t => {
+          const w = [], q = [];
+          for (const o of worlds) { w.push(o.x * sk, o.y * sk, o.r * sk, o.power); q.push(o.zoom, sx * .05, sy * .05, 0); }
+          g.uniform4fv(uw, w); g.uniform4fv(uq, q); g.uniform2f(ur, sc.width, sc.height);
+          g.uniform2f(us, sx * .012 + Math.sin(t * .021) * .03, sy * .012 + Math.cos(t * .017) * .02); g.uniform1f(ut, t % 3600);
           g.drawArrays(g.TRIANGLES, 0, 3);
         };
       }
     }
-    if (!ringsOk) root.classList.add('noring');
+    root.classList.add(spaceOk ? 'gl' : 'nogl');
+
+    /* Stars that rush past on the way in, then drift by */
+    const tc = document.getElementById('stars'), tx2 = tc.getContext('2d'), fly = Array.from({ length: 170 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random(), k: Math.random() }));
+    const sizeStars = () => { const d = Math.min(devicePixelRatio || 1, 2); tc.width = innerWidth * d; tc.height = innerHeight * d; tx2.setTransform(d, 0, 0, d, 0, 0); };
+    const drawStars = (dt, speed) => {
+      const W = innerWidth, H = innerHeight, m = Math.max(W, H) * .5; tx2.clearRect(0, 0, W, H); tx2.lineCap = 'round';
+      for (const s of fly) {
+        const was = s.z; s.z -= dt * speed;
+        if (s.z < .04) { s.z = 1; s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; continue; }
+        const x = W / 2 + s.x / s.z * m, y = H / 2 + s.y / s.z * m, z0 = Math.min(1, Math.max(was, s.z + speed * .045)), x0 = W / 2 + s.x / z0 * m, y0 = H / 2 + s.y / z0 * m;
+        if (x0 < 0 || x0 > W || y0 < 0 || y0 > H) { if (x < 0 || x > W || y < 0 || y > H) { s.z = Math.min(s.z, .04); continue; } }
+        tx2.globalAlpha = Math.min(1, (1 - s.z) * 1.6) * (speed > .2 ? .9 : .55); tx2.strokeStyle = s.k < .75 ? '#dfe8ff' : '#ffcfa4';
+        tx2.lineWidth = Math.min(2.4, .5 + (1 - s.z) * 1.5); tx2.beginPath(); tx2.moveTo(x0, y0); tx2.lineTo(x + .01, y); tx2.stroke();
+      }
+      tx2.globalAlpha = 1;
+    };
+    const stillSpace = () => { worlds.forEach(place); drawSpace(8); };
     const place = o => {   // where each portal is right now, so its fire follows it
       const b = o.el.getBoundingClientRect(), n = o.lens;
       o.size = n.offsetWidth; o.r = o.size / 2 * o.open * o.grow;
-      o.x = b.left + (n.offsetLeft - o.el.offsetLeft) + o.size / 2; o.y = b.top + (n.offsetTop - o.el.offsetTop) + o.size / 2;
+      o.x = b.left + n.offsetLeft + o.size / 2; o.y = b.top + n.offsetTop + o.size / 2;
       n.style.setProperty('--o', (o.open * o.grow).toFixed(4));
     };
 
@@ -302,11 +369,14 @@
       inside = want; since = performance.now(); root.classList.toggle('in', inside);
       parts[0].inert = inside; parts[1].inert = !inside;
       for (const o of worlds) { o.open = still && inside ? 1 : 0; o.power = still ? o.base : 0; o.grow = 1; o.lit = false; }
-      if (still) stillRings();
+      if (still) stillSpace();
       if (inside) { parts[1].scrollTop = 0; if (!first) document.getElementById('pick').focus({ preventScroll: true }); }
       else if (!first) document.querySelector('.book').focus({ preventScroll: true });
     };
-    const stillRings = () => { worlds.forEach(place); drawRings(8); };
+    
+    // the front page always comes first: the menu only opens straight away on the way back from one of the pages
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (location.hash === '#worlds' && !(nav && nav.type === 'back_forward')) history.replaceState(null, '', location.pathname + location.search);
     document.querySelector('.home').addEventListener('click', e => { e.preventDefault(); location.hash = ''; });
     for (const o of worlds) {
       o.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') o.over = true; });
@@ -338,28 +408,29 @@
     const size = () => {
       const d = Math.min(devicePixelRatio || 1, 2);
       cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0);
-      cx.globalCompositeOperation = 'lighter'; sizeFire(); sizeRings(); if (still) { drawFire(8); stillRings(); }
+      cx.globalCompositeOperation = 'lighter'; sizeFire(); sizeSpace(); sizeStars(); if (still) { drawFire(8); stillSpace(); }
     };
     size(); addEventListener('resize', size);
-    if (still) parts[1].addEventListener('scroll', stillRings, { passive: true });
+    if (still) parts[1].addEventListener('scroll', stillSpace, { passive: true });
 
     go(true); addEventListener('hashchange', () => go());
     if (!still) {
-      let last = 0, due = 0, aim = 0.5, pull = 0, tx = 0, ty = 0, rx = 0, ry = 0, trail = 0;
+      let last = 0, due = 0, aim = 0.5, pull = 0, tx = 0, ty = 0, rx = 0, ry = 0, trail = 0, gx = 0, gy = 0;
       const logoBurst = () => {
         const b = mark.getBoundingClientRect(); heat.flare = 1;
         for (let i = 0; i < 6; i++) burst(b.left + b.width * (.1 + .8 * Math.random()), b.top + b.height * (.2 + .6 * Math.random()), 18);
       };
       addEventListener('pointermove', e => {
         aim = e.clientX / innerWidth; pull = 1;
+        gx = aim * 2 - 1; gy = e.clientY / innerHeight * 2 - 1;
         ty = (aim - .5) * 14; tx = (.5 - e.clientY / innerHeight) * 10;
-        if (e.timeStamp - trail > 22) { trail = e.timeStamp;
+        if (!inside && e.timeStamp - trail > 22) { trail = e.timeStamp;
           add(e.clientX, e.clientY, Math.random() * 50 - 25, -30 - Math.random() * 60, .6 + Math.random() * .7, 4 + Math.random() * 7); }
       }, { passive: true });
       addEventListener('pointerdown', e => {
         aim = e.clientX / innerWidth; pull = 1;
         if (mark.contains(e.target) || e.target.closest('.book')) logoBurst();
-        else { heat.flare = Math.max(heat.flare, .45); burst(e.clientX, e.clientY, 34); }
+        else if (!inside) { heat.flare = Math.max(heat.flare, .45); burst(e.clientX, e.clientY, 34); }
       }, { passive: true });
       const rest = () => { pull = 0; tx = ty = 0; };
       addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') rest(); });
@@ -375,26 +446,26 @@
         mark.style.setProperty('--rx', rx.toFixed(2) + 'deg'); mark.style.setProperty('--ry', ry.toFixed(2) + 'deg');
         mark.style.setProperty('--s', (1 + heat.flare * .05).toFixed(4));
         if (!inside || now - since < 1300) drawFire(t);   // hidden in the menu, so not drawn there
-        if (inside || now - since < 600) {
-          worlds.forEach((o, i) => {
-            const p = Math.max(0, Math.min(1, (now - since - 260 - [240, 110, 0, 170, 320][i]) / 1050)), q = p - 1;
-            if (inside) o.open = p ? 1 + 2.1 * q * q * q + 1.1 * q * q : 0;   // springs open, a touch past its size
+        if (inside || now - since < 1000) {
+          const age = (now - since) / 1000;
+          sx += (gx - sx) * (1 - Math.exp(-dt * 2.5)); sy += (gy - sy) * (1 - Math.exp(-dt * 2.5));
+          for (const o of worlds) {
+            const p = Math.max(0, Math.min(1, (now - since - 420 - [190, 90, 0, 140, 240][o.i]) / 1500));
+            if (inside) o.open = 1 - Math.pow(1 - p, 4);   // each place arrives from far away and settles
             o.hot *= Math.exp(-dt * 2.2);
-            const target = inside ? o.base + (o.over ? .55 : 0) + o.hot * .8 + (p < 1 ? .5 : 0) : 0;
-            o.power += (target - o.power) * (1 - Math.exp(-dt * 7));
+            const target = inside ? o.base * Math.min(1, p * 2) + (o.over ? .35 : 0) + o.hot * .5 : 0;
+            o.power += (target - o.power) * (1 - Math.exp(-dt * 6)); o.zoom += ((o.over ? 1 : 0) - o.zoom) * (1 - Math.exp(-dt * 5));
             if (leaving === o) { const z = Math.min(1, (now - o.left) / 980); o.grow = 1 + (2.5 * Math.hypot(innerWidth, innerHeight) / o.size) * z * z * z; }
             else if (leaving) o.power *= Math.exp(-dt * 9);
             place(o);
-            if (p > 0 && inside && !leaving) {   // sparks thrown off the rim
-              o.due = (o.due || 0) + dt * (p < 1 ? 90 : 5 + 13 * o.power * o.power);
-              while (o.due > 1) { o.due--; const a = Math.random() * 6.283, v = (50 + Math.random() * 130) * (p < 1 ? 1.7 : 1);
-                add(o.x + Math.cos(a) * o.r, o.y + Math.sin(a) * o.r, -Math.sin(a) * v + Math.cos(a) * v * .35, Math.cos(a) * v + Math.sin(a) * v * .35, .5 + Math.random() * .9, 2.5 + Math.random() * 5); }
-            }
-          });
-          drawRings(t); rc.style.opacity = inside ? 1 : 0;
+            if (!leaving) o.y += Math.sin(t * .55 + o.i * 1.9) * o.size * .014;   // floating
+          }
+          if (leaving) for (const o of worlds) if (o !== leaving) o.r *= Math.max(0, 1 - (now - leaving.left) / 420);
+          drawSpace(t); drawStars(dt, leaving ? .9 : .018 + 1.5 * Math.exp(-age * 2.3));
         }
 
         due += dt * Math.min(26, 10 + innerWidth / 70);
+        if (inside) due = 0;
         while (due > 1) { due--; add(Math.random() * innerWidth, innerHeight * (.82 + Math.random() * .2),
           Math.random() * 30 - 15, -70 - Math.random() * 130, 2.5 + Math.random() * 3, 3 + Math.random() * 7); }
         cx.clearRect(0, 0, innerWidth, innerHeight);
