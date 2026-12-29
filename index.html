@@ -95,51 +95,70 @@
   .home img{display:block;width:76px;height:auto}
   h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-variation-settings:"opsz" 26;font-weight:400;color:#f6f1ed;letter-spacing:-.015em}
   h2{font-size:clamp(1.55rem,2.9vw,2.5rem);line-height:1.15;outline:0;text-align:center}
-  .row{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,60px);padding:clamp(20px,4vh,44px) 24px}
-  .world{--d:min(13.5vw,36vh,240px);position:relative;top:var(--y,0);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
-  .world.mid{--d:min(16vw,42vh,300px)}
-  .world.main{--d:min(20.5vw,52vh,390px)}
-  .lens{width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));}
+  /* tall portals standing on dark water: --h is a portal's height, --b lifts its foot toward the horizon */
+  .row{display:flex;align-items:flex-start;justify-content:center;gap:clamp(20px,3.4vw,64px);padding:0 24px;margin-top:max(0px,calc(61vh - var(--big) - 92px))}
+  .worlds{--big:min(47vh,33vw)}
+  .world{--h:calc(var(--big)*.68);--b:8.5vh;position:relative;width:calc(var(--h)*.62);margin-top:calc(var(--big) - var(--h) + 6vh - var(--b));display:grid;grid-template-columns:100%;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
+  .world.mid{--h:calc(var(--big)*.83);--b:4vh}
+  .world.main{--h:var(--big);--b:0vh}
+  .lens{position:relative;width:calc(var(--h)*.62);height:var(--h);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));transform-origin:50% 100%}
   .lens img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
   .gl .lens{overflow:visible;background:none}.gl .lens img{opacity:0}
-  .nogl .lens{box-shadow:0 0 0 1px #cfe0ff88,0 0 40px #6f9cff55}
-  .text{transition:opacity .4s}.in .text,.in .tube,.in h2{text-shadow:0 0 14px #04050bcc,0 1px 4px #04050bb3}.world p{color:#ece7ee}
-  h3{font-size:clamp(1.15rem,1.65vw,1.7rem);line-height:1.15;margin-top:clamp(24px,4.4vh,44px);transition:color .3s}
-  .mid h3{font-size:clamp(1.25rem,1.9vw,2rem)}
-  .main h3{font-size:clamp(1.6rem,2.5vw,2.4rem)}
-  .world p{margin-top:8px;font-size:1.02rem;line-height:1.45;max-width:17em;margin-inline:auto;text-wrap:balance}
-  .soon .lens img{filter:brightness(.62)}
-  @media (min-width:901px),(orientation:landscape){.world:nth-child(1){--y:-5vh}.world:nth-child(2){--y:4vh}.world:nth-child(3){--y:-2.5vh}.world:nth-child(4){--y:5vh}.world:nth-child(5){--y:-4vh}}
-  a.world:hover .lens img,a.world:focus-visible .lens img{transform:scale(1.12)}
-  a.world:hover h3,a.world:focus-visible h3{color:#ffc79c}
+  .nogl .lens{box-shadow:0 0 0 2px #fff3,0 0 26px 3px #b9a6ff99}
+  .text{position:relative;width:max(100%,13.5rem);transition:opacity .4s}.in .text,.in .tube,.in h2{text-shadow:0 0 14px #04050bcc,0 1px 4px #04050bb3}.world p{color:#ece7ee}
+  h3{font-size:clamp(1.15rem,1.65vw,1.7rem);line-height:1.15;margin-top:clamp(20px,3.6vh,36px);transition:color .3s}
+  .mid h3{font-size:clamp(1.25rem,1.8vw,1.9rem)}
+  .main h3{font-size:clamp(1.6rem,2.4vw,2.4rem)}
+  .world p{margin-top:8px;font-size:1.02rem;line-height:1.42;margin-inline:auto;text-wrap:balance}
+  .say{display:grid}.say>*{grid-area:1/1;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .say .more{opacity:0;transform:translateY(-6px)}
+  .peek .say .more{opacity:1;transform:none}.peek .say .line{opacity:0;transform:translateY(6px)}
+  .stars{display:block;margin-top:4px;color:#ffc79c}
+  .peek h3{color:#ffd9ba}
   a.world:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-  .tube{justify-self:center;display:flex;align-items:center;gap:11px;padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;transition:color .3s}
+  .looking .world:not(.peek) .text{opacity:.5}
+  .nogl .peek .lens img{transform:scale(1.14)}
+  .dots{display:none}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 clamp(12px,3vw,40px)}
+  .foot .rate{padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;text-shadow:0 0 14px #04050bcc;transition:color .3s}
+  .rate:hover,.rate:focus-visible{color:#ff9457}
+  .tube{display:flex;align-items:center;gap:11px;padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;transition:color .3s}
   .tube::before{content:"";flex:none;border-left:9px solid #ff9457;border-block:5.5px solid transparent}
   .tube:hover,.tube:focus-visible{color:#ff9457}
-  .leaving .tube,.leaving .text,.leaving .top,.leaving .world:not(.go){opacity:0;transition:opacity .35s}
+  .leaving .foot,.leaving .dots,.leaving .text,.leaving .top,.leaving .world:not(.go){opacity:0;transition:opacity .35s}
   .leaving .worlds{overflow:hidden}
   .go{position:relative;z-index:2}
   #veil{position:fixed;inset:0;z-index:5;background:#0d0b0a;opacity:0;pointer-events:none}
   .leaving #veil{opacity:1;transition:opacity .45s .5s}
+  /* upright phones and tablets: one portal at a time, swipe for the next */
   @media (max-width:900px) and (orientation:portrait){
-    .worlds{padding-top:max(16px,env(safe-area-inset-top))}
+    .worlds{--big:min(49vh,92vw);padding-top:max(16px,env(safe-area-inset-top));grid-template-rows:auto 1fr auto auto}
     .top{padding:0 24px;grid-template-columns:auto 1fr}h2{text-align:right}
     .home img{width:58px}
-    .row{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:start;justify-items:center;gap:20px 14px;padding:22px 14px 6px}
-    .world,.world.mid{--d:min(35vw,17.5vh)}
-    .world.main{--d:min(44vw,21vh);order:-2;grid-column:1/-1;grid-template-columns:auto auto;align-items:center;gap:clamp(26px,7vw,56px);text-align:left}
-    .world.mid{order:-1}
-    h3,.mid h3,.main h3{margin-top:clamp(14px,2.4vh,26px);font-size:clamp(1.2rem,3.3vw,1.8rem);white-space:nowrap}
-    .main h3{margin-top:0;font-size:clamp(1.75rem,5vw,2.6rem)}
-    .world p{font-size:1rem;line-height:1.35;margin-top:4px;max-width:11em}
-    .main p{margin-inline:0}
+    .row{justify-content:flex-start;gap:0;margin-top:0;padding:5.5vh calc(50vw - var(--step)/2) 0;--step:calc(var(--big)*.62 + 17vw);overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+    .row::-webkit-scrollbar{display:none}
+    .world,.world.mid,.world.main{--h:var(--big);--b:6vh;flex:none;width:var(--step);scroll-snap-align:center;scroll-snap-stop:always}
+    .text{width:min(82vw,24rem)}
+    h3,.mid h3,.main h3{margin-top:clamp(18px,3.4vh,34px);font-size:clamp(1.65rem,5vw,2.4rem);white-space:nowrap}
+    .world p{font-size:1.05rem;line-height:1.4;margin-top:6px;max-width:19em}
+    .world:not(.peek) .text,.looking .world:not(.peek) .text{opacity:0}
+    .dots{display:flex;justify-content:center;gap:2px}
+    .dots button{appearance:none;border:0;background:none;padding:14px 8px;cursor:pointer}
+    .dots button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.32;transition:opacity .3s,transform .3s}
+    .dots [aria-current]::before{opacity:1;transform:scale(1.25)}
+    .foot{gap:0 4px}.tube,.foot .rate{padding:10px;font-size:.98rem}
+  }
+  @media (max-width:900px) and (max-height:600px) and (orientation:portrait){
+    .worlds{--big:39vh}.row{padding-top:4vh;--step:calc(var(--big)*.62 + 26vw)}.home img{width:50px}h2{font-size:1.4rem}
+    .world,.world.mid,.world.main{--b:5vh}h3,.mid h3,.main h3{margin-top:12px;font-size:1.5rem}.world p{font-size:1rem;line-height:1.35;margin-top:3px}
+    .dots button{padding:8px}.tube,.foot .rate{padding:6px 10px}
   }
   @media (max-height:520px) and (orientation:landscape){
-    .worlds{padding:10px 0}.tube{padding:4px 16px;font-size:.85rem}.home{padding:0}.home img{width:52px}h2{font-size:1.3rem}
-    .row{padding:14px 24px}.world{--d:min(14vw,36vh)}.world.mid{--d:min(15vw,39vh)}.world.main{--d:min(18vw,45vh)}
-    h3,.mid h3,.main h3{font-size:1.1rem;margin-top:14px}.world p{font-size:.85rem;margin-top:2px}
+    .worlds{--big:min(45vh,30vw);padding:8px 0}.tube,.foot .rate{padding:4px 12px;font-size:.85rem}.home{padding:0}.home img{width:52px}h2{font-size:1.3rem}
+    .row{margin-top:-6px;gap:10px}.world{width:max(calc(var(--h)*.62),8.8rem)}.text{width:100%}
+    h3,.mid h3,.main h3{font-size:1.05rem;margin-top:12px}.world p{font-size:.82rem;line-height:1.3;margin-top:2px}
   }
-  @media (prefers-reduced-motion:reduce){main,footer,#fire,.worlds,.lens img,.leaving *{transition:none!important}.in main{transform:none}
+  @media (prefers-reduced-motion:reduce){main,footer,#fire,.worlds,.lens img,.say>*,.leaving *{transition:none!important}.in main{transform:none}
     .leaving #veil{opacity:0}.glow,.heat::before{animation:none}.heat{display:none}
     .logo,.rule,.tagline,.book,.contact{animation:none;opacity:1}}
 </style>
@@ -167,27 +186,31 @@
     </div>
     <div class="row">
       <div class="world soon">
-        <div class="lens"><img src="world-playlists.jpg" alt="" width="720" height="720"></div>
-        <div class="text"><h3>Playlist manager</h3><p>Coming soon</p></div>
+        <div class="lens"><img src="scene-playlists.jpg" alt="" width="640" height="960"></div>
+        <div class="text"><h3>Playlist manager</h3><div class="say"><p class="line">Coming soon</p><p class="more">Build, sort and save playlists from your own music. Coming soon.</p></div></div>
       </div>
       <a class="world mid" href="/production/">
-        <div class="lens"><img src="world-production.jpg" alt="" width="720" height="720"></div>
-        <div class="text"><h3>Music production</h3><p>Beats and full projects</p></div>
+        <div class="lens"><img src="scene-production.jpg" alt="" width="640" height="960"></div>
+        <div class="text"><h3>Music production</h3><div class="say"><p class="line">Beats and full projects</p><p class="more">Beats made for your song, and whole EPs and albums built start to finish.</p></div></div>
       </a>
       <a class="world main" href="/dj/">
-        <div class="lens"><img src="world-dj-2.jpg" alt="" width="720" height="720"></div>
-        <div class="text"><h3>Book a DJ</h3><p>DJ Era NYC and DJ Mika</p></div>
+        <div class="lens"><img src="scene-dj.jpg" alt="" width="640" height="960"></div>
+        <div class="text"><h3>Book a DJ</h3><div class="say"><p class="line">DJ Era NYC and DJ Mika</p><p class="more">Two DJs for weddings, family celebrations and festivals along the East Coast.</p></div></div>
       </a>
       <a class="world mid" href="/phiresoundzradio/">
-        <div class="lens"><img src="world-radio.jpg" alt="" width="720" height="720"></div>
-        <div class="text"><h3>Phire Soundz Radio</h3><p>Coming back soon</p></div>
+        <div class="lens"><img src="scene-radio.jpg" alt="" width="640" height="960"></div>
+        <div class="text"><h3>Phire Soundz Radio</h3><div class="say"><p class="line">Coming back soon</p><p class="more">The station is coming back soon. Until then, watch us on YouTube.</p></div></div>
       </a>
       <a class="world" href="https://portal.phirehub.com/">
-        <div class="lens"><img src="world-portal.jpg" alt="" width="720" height="720"></div>
-        <div class="text"><h3>Client portal</h3><p>Sign in for clients</p></div>
+        <div class="lens"><img src="scene-portal.jpg" alt="" width="640" height="960"></div>
+        <div class="text"><h3>Client portal</h3><div class="say"><p class="line">Sign in for clients</p><p class="more">Already working with us? This is your private way in.</p></div></div>
       </a>
     </div>
-    <a class="tube" href="https://youtube.com/@phiresoundzradio">Watch Phire Soundz Radio on YouTube</a>
+    <div class="dots"></div>
+    <div class="foot">
+      <a class="tube" href="https://youtube.com/@phiresoundzradio">Watch us on YouTube</a>
+      <a class="rate" href="/review/">Leave a review</a>
+    </div>
   </section>
   <div id="veil"></div>
   <footer>© <span id="y">2026</span> Phire Hub</footer>
@@ -253,47 +276,91 @@
       }
     }
 
-    /* ---------- Deep space: a starry sky, with each portal bending the light around it ---------- */
+    /* ---------- Deep space: a starry sky, with tall portals of flowing light, dark water below ---------- */
     const root = document.documentElement;
-    const hues = [[.72, .58, 1], [.45, .62, 1], [1, .78, .60], [.36, .86, .86], [.86, .92, 1]];   // each place has its own light
+    const hues = [[.66, .34, 1], [.22, .48, 1], [1, .62, .20], [.16, .92, .72], [.80, .84, 1]];   // each place has its own light
     const worlds = [...document.querySelectorAll('.world')].map((el, i) => ({
-      el, i, lens: el.querySelector('.lens'), base: el.classList.contains('soon') ? .5 : 1, power: 0, open: 0, hot: 0, over: false, zoom: 0, grow: 1, x: 0, y: 0, r: 0 }));
+      el, i, lens: el.querySelector('.lens'), base: el.classList.contains('soon') ? .84 : 1, power: 0, open: 0, hot: 0, over: false, zoom: 0, grow: 1, x: 0, y: 0, rx: 0, ry: 0 }));
     const sc = document.getElementById('space'), sg = sc.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
-    let drawSpace = () => {}, sizeSpace = () => {}, sk = 1, spaceOk = false, sx = 0, sy = 0;
+    let drawSpace = () => {}, sizeSpace = () => {}, sk = 1, spaceOk = false, sx = 0, sy = 0, floor = .6, sharp = 1, pace = .016;
     if (sg) {
       const g = sg, prog = g.createProgram(), N = worlds.length;
       const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(prog, s); };
       const each = f => worlds.map((_, i) => f(i)).join('');
       sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
       sh(g.FRAGMENT_SHADER, `precision highp float;
-        uniform vec4 w[${N}]; uniform vec4 q[${N}]; uniform vec3 hue[${N}]; uniform vec2 res, shift; uniform float t;
-        uniform sampler2D sky; ${each(i => `uniform sampler2D s${i};`)}
+        uniform vec4 w[${N}]; uniform vec4 q[${N}]; uniform vec3 hue[${N}]; uniform vec2 res, shift; uniform float t, H, sc;
+        uniform sampler2D sky, grain; ${each(i => `uniform sampler2D s${i};`)}
+        // w: centre and half width/height   q: brightness, how far it is opened, seed, how much it covers
+        float soft(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
         vec3 seen(vec2 p){return texture2D(sky,(p-.5*res)/max(res.x,res.y)*.86+.5+shift).rgb;}
-        // outside the rim: light from behind is bent round the portal
-        vec2 bend(vec2 p,vec4 a){vec2 v=p-a.xy;float l=length(v)/max(a.z,1.);if(a.z<1.||l<1.||l>2.6)return vec2(0.);
-          return -v*pow(l,-2.6)*smoothstep(2.6,1.1,l)*.96;}
-        vec3 lit(vec2 p,vec4 a,vec3 h){float l=length(p-a.xy)/max(a.z,1.);if(a.z<1.||l>3.)return vec3(0.);
-          vec2 n=(p-a.xy)/max(a.z*l,1.);float side=.55+.45*dot(n,normalize(vec2(-.55,-.83)));
-          float d=l-1.,px=1./a.z;
-          float rim=exp(-abs(d)/(.010+px))*(.25+1.1*side*side);
-          float air=(d>0.?exp(-d*7.)*.30:exp(d*11.)*.42)*(.25+side);
-          return (mix(h,vec3(1.),.55)*rim+h*air)*a.w;}
-        vec2 into(vec2 p,vec4 a,vec4 b){vec2 v=(p-a.xy)/a.z;float s=min(length(v),1.);
-          float f=mix(s,asin(s)*.6366,.5)/max(s,.001);                    // a wide view, squeezed toward the rim
-          return .5+v*f*(.49-.05*b.x)+b.yz*(1.-s*s);}
-        vec3 inside(vec3 c,vec2 p,vec4 a,vec3 h,vec3 back){float s=length(p-a.xy)/a.z;
-          float g=dot(c,vec3(.33));vec3 k=mix(c,g*mix(vec3(1.),h,.75)*1.12,.62);
-          k*=.45+.62*min(a.w,1.15);k*=1.-.45*smoothstep(.55,1.,s);
-          return mix(k,back*1.25,smoothstep(.90,1.,s)*.8);}
+        // the rim: smooth strands of light that drift round the oval, a few of them trailing away from it
+        vec3 rim(vec2 p,vec4 a,vec4 b,vec3 h){
+          if(a.z<2.)return vec3(0.);
+          vec2 v=p-a.xy,n=v/a.zw;float e=length(n);if(e>2.2||e<.55)return vec3(0.);
+          float d=(e-1.)*e/max(length(v/(a.zw*a.zw)),1e-6)/a.z,g=atan(n.y,n.x),px=1.1/a.z,s=0.,o=0.;
+          for(int i=0;i<9;i++){float k=float(i),ph=k*2.39+b.z,dir=mod(k,2.)*2.-1.;
+            float out_=max(sin(g+ph*1.7+t*.10*dir),0.);
+            float at=.036+.040*sin(2.*g+ph+t*.32*dir)+.022*sin(3.*g-ph*1.7-t*.26*dir)+.009*sin(5.*g+ph*3.+t*.41)
+              +(k>5.?.34*out_*out_*out_*(1.+.35*sin(2.*g-ph+t*.2)):0.)+.03*b.y*sin(g*4.+ph+t);
+            float wd=(k>5.?.0045:.0085+.005*sin(g*3.+ph))+px*.55;
+            float x=d-at,l=wd*wd/(x*x+wd*wd),br=.42+.58*sin(g*2.+ph*2.+t*.38*dir);br=max(br,.06);
+            if(k>5.)o+=l*br*(.35+.65*out_);else s+=l*br;}
+          float body=exp(-abs(d-.026)*24.),halo=d>0.?exp(-d*4.6):exp(d*15.);
+          float up=1.+.28*sin(g*1.-1.2+t*.13+b.z);
+          float hot=s*.62+body*.46;
+          vec3 c=h*(hot*1.15*up+o*.85+halo*.30)+vec3(1.,.97,.93)*hot*hot*.36*up;
+          return c*b.x;}
+        // the scene: what is near slides against what is far, so it has depth when you look in
+        vec2 into(vec2 p,vec4 a,vec4 b){vec2 n=(p-a.xy)/a.zw;
+          float near=smoothstep(.0,1.,n.y*.75+.35);
+          vec2 m=n*vec2(.465,.475)*(1.-.13*b.y*(1.-.45*near));
+          return .5+m+shift*vec2(1.1,.8)*(near*1.7-.75)*(.45+1.*b.y);}
+        vec3 inside(vec3 c,vec2 p,vec4 a,vec4 b,vec3 h){float e=length((p-a.xy)/a.zw);
+          c*=(1.12+.14*b.y)*min(b.x*1.15,1.12);
+          c*=1.-.42*smoothstep(.6,1.,e)*(1.-b.y*.6);
+          float veil=soft((p-a.xy)/a.z*2.2+vec2(t*.08,-t*.11)+b.z*9.)*soft((p-a.xy)/a.z*4.6-vec2(t*.1,t*.05));
+          c+=h*veil*(.30*(1.-b.y)*b.x+.05)*smoothstep(.2,1.,e);
+          return c+h*b.x*.55*pow(e,9.);}
         void main(){
           vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
-          vec2 b=p;${each(i => `b+=bend(p,w[${i}]);`)}
-          vec3 c=seen(b);
-          ${each(i => `{vec4 a=w[${i}];float l=length(p-a.xy);if(a.z>1.&&l<a.z+1.){
-            vec3 back=seen(a.xy-(p-a.xy)*1.6);
-            vec3 k=inside(texture2D(s${i},into(p,a,q[${i}])).rgb,p,a,hue[${i}],back);
-            c=mix(c,k,smoothstep(a.z+.8,a.z-.8,l));}}`)}
-          ${each(i => `c+=lit(p,w[${i}],hue[${i}]);`)}
+          float wet=smoothstep(H-1.,H+1.,p.y),z=0.;vec2 rip=vec2(0.);vec3 c;
+          if(p.y>H-1.){
+            float dy=max(p.y-H,0.)/res.y;z=1./(dy+.035);
+            vec2 g=vec2((p.x-.5*res.x)/res.y*z*1.5,z*2.6);
+            float n1=soft(g*vec2(1.,1.4)+vec2(t*.10,t*.42))-.5,n2=soft(g*vec2(2.3,3.2)+vec2(-t*.16,t*.62)+31.)-.5;
+            float rg=0.;
+            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){float l=length((p-a.xy-vec2(0.,a.w))*vec2(1.,3.6))/a.z;rg+=sin(l*13.-t*1.5)*exp(-l*1.05)*q[${i}].x;}}`)}
+            rip=vec2(n1*.9+n2*.5,n1*.7+n2*.8)*(.35+3.2*dy)+vec2(0.,rg*.10);
+            vec2 m=vec2(p.x+rip.x*res.y*.030,2.*H-p.y-abs(rip.y)*res.y*.05);
+            c=seen(m)*(.26+.5*exp(-dy*9.))+vec3(.012,.016,.040);
+            c*=.8+rip.y*.9;
+            ${each(i => `{vec4 a=w[${i}],b=q[${i}];float base=a.y+a.w,u=p.y-base;if(a.z>2.){
+              vec2 r=vec2(p.x+rip.x*res.y*.026*(1.-.45*smoothstep(0.,a.w*1.6,u)),base-u*1.10-rip.y*res.y*.035);
+              float fade=smoothstep(-2.,3.,u)*exp(-max(u,0.)/(a.w*.72));
+              if(u>-3.&&abs(p.x-a.x)<a.z*2.6){
+                float e=length((r-a.xy)/a.zw);
+                vec3 k=rim(r,a,b,hue[${i}])*.62;
+                if(e<1.02)k+=inside(texture2D(s${i},into(r,a,b)).rgb,r,a,b,hue[${i}])*.62*smoothstep(1.02,.98,e);
+                c=mix(c,c*.35,fade*smoothstep(1.02,.98,e)*.8)+k*fade;}
+              float l=length((p-vec2(a.x,base))*vec2(1.,3.1))/a.z;
+              c+=hue[${i}]*b.x*(exp(-l*1.5)*.30+exp(-l*.6)*max(rip.y,0.)*.42);}}`)}
+          }
+          if(p.y<H+1.){vec3 k=seen(p);
+            k+=vec3(.10,.10,.24)*exp(-(H-p.y)/res.y*13.);                          // a faint glow along the horizon
+            ${each(i => `{vec4 a=w[${i}];if(a.z>2.){vec2 v=(p-a.xy)/a.zw;k+=hue[${i}]*q[${i}].x*.085*exp(-dot(v,v)*.42);}}`)}
+            c=p.y>H-1.?mix(k,c,wet):k;}
+          // long threads of light that drift between the portals
+          float X=p.x/res.x;
+          for(int i=0;i<3;i++){float k=float(i),y=w[2].y/res.y+(k-1.)*.13+.085*sin(X*5.+k*2.1+t*.13)+.04*sin(X*11.-k*1.3-t*.19);
+            float d=abs(p.y/res.y-y),b=pow(.5+.5*sin(X*7.+k*2.6-t*.16),3.);
+            vec3 h=mix(vec3(.40,.50,1.),vec3(1.,.70,.42),.5+.5*sin(X*4.+k*2.+.6));
+            c+=h*b*(.0011/(d+.0016)*.36+exp(-d*60.)*.05)*(1.-wet)*sc;}
+          ${[0, 4, 1, 3, 2].map(i => `{vec4 a=w[${i}],b=q[${i}];if(a.z>2.){vec2 v=p-a.xy;float e=length(v/a.zw);
+            if(e<1.03){vec3 k=inside(texture2D(s${i},into(p,a,b)).rgb,p,a,b,hue[${i}]);
+              float pxl=length(v/(a.zw*a.zw))/max(e,.01);c=mix(c,k,smoothstep(1.+pxl,1.-pxl,e)*b.w);}
+            c+=rim(p,a,b,hue[${i}])*smoothstep(a.w+3.,a.w-3.,v.y);}}`).join('')}
+          c=1.-exp(-c*1.12);c=mix(c,c*c*(3.-2.*c),.35);
           gl_FragColor=vec4(c,1.);}`);
       g.linkProgram(prog);
       if (g.getProgramParameter(prog, g.LINK_STATUS)) {
@@ -306,8 +373,8 @@
           g.texImage2D(g.TEXTURE_2D, 0, g.RGB, 1, 1, 0, g.RGB, g.UNSIGNED_BYTE, new Uint8Array([4, 5, 11]));
           g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
           g.uniform1i(u(name), unit); };
-        const put = (unit, img, n, paint) => {   // scaled to a power of two so it stays smooth when shown small
-          const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.drawImage(img, 0, 0, n, n); if (paint) paint(x, n);
+        const put = (unit, img, n, m, paint) => {   // scaled to a power of two so it stays smooth when shown small
+          const c = document.createElement('canvas'); c.width = n; c.height = m; const x = c.getContext('2d'); x.drawImage(img, 0, 0, n, m); if (paint) paint(x, n);
           g.activeTexture(g.TEXTURE0 + unit); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, c);
           g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (still) setTimeout(() => stillSpace()); };
         const ready = (img, f) => { if (img.complete && img.naturalWidth) f(); else img.addEventListener('load', f, { once: true }); };
@@ -321,16 +388,19 @@
             const f = x.createRadialGradient(px, py, 0, px, py, z); f.addColorStop(0, `rgba(255,255,255,.95)`); f.addColorStop(.12, `rgba(${c},.6)`); f.addColorStop(.4, `rgba(${c},.10)`); f.addColorStop(1, `rgba(${c},0)`);
             x.fillStyle = f; x.fillRect(px - z, py - z, z * 2, z * 2); } };
         tex(0, 'sky'); worlds.forEach((o, i) => tex(i + 1, 's' + i));
-        const sky = new Image(); ready(sky, () => put(0, sky, Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)), starry)); sky.src = 'space.jpg';
-        worlds.forEach((o, i) => { const m = o.lens.querySelector('img'); ready(m, () => put(i + 1, m, 512)); });
+        g.activeTexture(g.TEXTURE0 + N + 1); g.bindTexture(g.TEXTURE_2D, g.createTexture());
+        g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, 256, 256, 0, g.LUMINANCE, g.UNSIGNED_BYTE, Uint8Array.from({ length: 65536 }, () => Math.random() * 256));
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.uniform1i(u('grain'), N + 1);
+        const sky = new Image(); ready(sky, () => { const n = Math.min(2048, g.getParameter(g.MAX_TEXTURE_SIZE)); put(0, sky, n, n, starry); }); sky.src = 'space.jpg';
+        worlds.forEach((o, i) => { const m = o.lens.querySelector('img'); ready(m, () => put(i + 1, m, 512, 1024)); });
         g.uniform3fv(u('hue[0]'), hues.slice(0, N).flat());
-        const uw = u('w[0]'), uq = u('q[0]'), ur = u('res'), us = u('shift'), ut = u('t');
-        sizeSpace = () => { sk = Math.min(devicePixelRatio || 1, 1.75); sc.width = innerWidth * sk; sc.height = innerHeight * sk; g.viewport(0, 0, sc.width, sc.height); };
+        const uw = u('w[0]'), uq = u('q[0]'), ur = u('res'), us = u('shift'), ut = u('t'), uh = u('H'), uc = u('sc');
+        sizeSpace = () => { sk = Math.min(devicePixelRatio || 1, innerWidth > 900 ? 1.5 : 2) * sharp; sc.width = innerWidth * sk; sc.height = innerHeight * sk; g.viewport(0, 0, sc.width, sc.height); };
         drawSpace = t => {
           const w = [], q = [];
-          for (const o of worlds) { w.push(o.x * sk, o.y * sk, o.r * sk, o.power); q.push(o.zoom, sx * .05, sy * .05, 0); }
+          for (const o of worlds) { w.push(o.x * sk, o.y * sk, o.rx * sk, o.ry * sk); q.push(o.power, o.zoom, o.i * 1.7 + .4, o.cover); }
           g.uniform4fv(uw, w); g.uniform4fv(uq, q); g.uniform2f(ur, sc.width, sc.height);
-          g.uniform2f(us, sx * .012 + Math.sin(t * .021) * .03, sy * .012 + Math.cos(t * .017) * .02); g.uniform1f(ut, t % 3600);
+          g.uniform2f(us, sx * .022 + Math.sin(t * .11) * .008, sy * .014 + Math.cos(t * .09) * .005); g.uniform1f(uh, floor * sc.height); g.uniform1f(uc, calm); g.uniform1f(ut, t % 3600);
           g.drawArrays(g.TRIANGLES, 0, 3);
         };
       }
@@ -352,13 +422,41 @@
       }
       tx2.globalAlpha = 1;
     };
-    const stillSpace = () => { worlds.forEach(place); drawSpace(8); };
-    const place = o => {   // where each portal is right now, so its fire follows it
-      const b = o.el.getBoundingClientRect(), n = o.lens;
-      o.size = n.offsetWidth; o.r = o.size / 2 * o.open * o.grow;
-      o.x = b.left + n.offsetLeft + o.size / 2; o.y = b.top + n.offsetTop + o.size / 2;
-      n.style.setProperty('--o', (o.open * o.grow).toFixed(4));
+    const stillSpace = () => { look(); worlds.forEach(place); drawSpace(8); };
+    const row = document.querySelector('.row'), slides = matchMedia('(max-width:900px) and (orientation:portrait)');
+    let calm = 1;   // the threads fade while a portal is being entered
+    const place = o => {   // where each portal is right now; it stands on its foot and opens upward
+      const b = o.el.getBoundingClientRect(), n = o.lens, k = o.open * (1 + .11 * o.zoom), h = n.offsetHeight, foot = b.top + n.offsetTop + h;
+      o.size = n.offsetWidth; o.x = b.left + n.offsetLeft + o.size / 2;
+      o.rx = o.size / 2 * k * o.grow; o.ry = h / 2 * k * o.grow; o.y = foot - h / 2 * k;
+      o.cover = Math.min(1, o.open * 1.6);
+      if (o.i === 2) floor = (foot - (slides.matches ? .035 : .145) * innerHeight) / innerHeight;
+      n.style.setProperty('--o', k.toFixed(4));
     };
+    /* Which portal is being looked into: the one under the pointer, or the one in the middle on a phone */
+    let touched = null;
+    const dots = document.querySelector('.dots');
+    const glide = o => row.scrollTo({ left: o.el.offsetLeft + o.el.offsetWidth / 2 - row.clientWidth / 2, behavior: still ? 'auto' : 'smooth' });
+    for (const o of worlds) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', o.el.querySelector('h3').textContent);
+      b.addEventListener('click', () => glide(o)); dots.append(b); o.dot = b; }
+    const middle = () => { const c = row.scrollLeft + row.clientWidth / 2; return worlds.reduce((a, o) => Math.abs(o.el.offsetLeft + o.el.offsetWidth / 2 - c) < Math.abs(a.el.offsetLeft + a.el.offsetWidth / 2 - c) ? o : a); };
+    let seenNow;
+    const look = () => {
+      const o = slides.matches ? middle() : worlds.find(o => o.over) || touched;
+      if (o === seenNow) return; seenNow = o;
+      for (const k of worlds) { k.el.classList.toggle('peek', k === o); k.peek = k === o; if (still) k.zoom = k.peek ? 1 : 0;
+        if (k === o) k.dot.setAttribute('aria-current', 'true'); else k.dot.removeAttribute('aria-current'); }
+      root.classList.toggle('looking', !!o);
+    };
+    const centre = () => { if (slides.matches) row.scrollLeft = worlds[2].el.offsetLeft + worlds[2].el.offsetWidth / 2 - row.clientWidth / 2; };
+
+    /* The DJ portal shows the real star rating once there are approved reviews */
+    fetch('https://reviews.phirehub.com/reviews').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !(d.count > 0) || !(d.average > 0)) return;
+      const s = document.createElement('span'); s.className = 'stars';
+      s.textContent = `★ ${(+d.average).toFixed(1)} from ${d.count} review${d.count === 1 ? '' : 's'}`;
+      worlds[2].el.querySelector('.more').append(s);
+    }).catch(() => {});
 
     /* ---------- Going in and out (the address gets #worlds, so Back works) ---------- */
     let inside = false, since = 0, leaving = null;
@@ -370,7 +468,7 @@
       parts[0].inert = inside; parts[1].inert = !inside;
       for (const o of worlds) { o.open = still && inside ? 1 : 0; o.power = still ? o.base : 0; o.grow = 1; o.lit = false; }
       if (still) stillSpace();
-      if (inside) { parts[1].scrollTop = 0; if (!first) document.getElementById('pick').focus({ preventScroll: true }); }
+      if (inside) { parts[1].scrollTop = 0; touched = null; if (!first || !row.scrollLeft) centre(); if (!first) document.getElementById('pick').focus({ preventScroll: true }); }
       else if (!first) document.querySelector('.book').focus({ preventScroll: true });
     };
     
@@ -381,9 +479,12 @@
     for (const o of worlds) {
       o.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') o.over = true; });
       o.el.addEventListener('pointerleave', () => { o.over = false; });
-      o.el.addEventListener('focus', () => { o.over = o.el.matches(':focus-visible'); });
+      o.el.addEventListener('focus', () => { o.over = o.el.matches(':focus-visible'); if (o.over && slides.matches) glide(o); });
+      let finger = false; o.el.addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; });
       o.el.addEventListener('blur', () => { o.over = false; });
       o.el.addEventListener('click', e => {
+        // by touch the first tap looks in, the next one enters; on a phone the portal in the middle is already open
+        if (slides.matches ? o !== middle() : finger && touched !== o) { e.preventDefault(); touched = o; if (slides.matches) glide(o); if (still) stillSpace(); return; }
         o.hot = 1;
         if (!o.el.href || still || e.metaKey || e.ctrlKey || e.shiftKey || e.button || leaving) return;
         e.preventDefault(); leaving = o; o.left = performance.now();   // fly through the portal, then open the page
@@ -391,6 +492,7 @@
         setTimeout(() => { location.href = o.el.href; }, 980);
       });
     }
+    document.querySelector('.worlds').addEventListener('click', e => { if (!e.target.closest('.world')) touched = null; });
     addEventListener('pageshow', e => { if (e.persisted && leaving) {   // came back with the browser's Back button
       leaving.el.classList.remove('go'); leaving.over = false; leaving = null; root.classList.remove('leaving'); go(true); } });
 
@@ -411,7 +513,8 @@
       cx.globalCompositeOperation = 'lighter'; sizeFire(); sizeSpace(); sizeStars(); if (still) { drawFire(8); stillSpace(); }
     };
     size(); addEventListener('resize', size);
-    if (still) parts[1].addEventListener('scroll', stillSpace, { passive: true });
+    if (still) { parts[1].addEventListener('scroll', stillSpace, { passive: true }); row.addEventListener('scroll', stillSpace, { passive: true });
+      for (const o of worlds) for (const n of ['pointerenter', 'pointerleave', 'focus', 'blur']) o.el.addEventListener(n, () => stillSpace()); }
 
     go(true); addEventListener('hashchange', () => go());
     if (!still) {
@@ -449,18 +552,20 @@
         if (inside || now - since < 1000) {
           const age = (now - since) / 1000;
           sx += (gx - sx) * (1 - Math.exp(-dt * 2.5)); sy += (gy - sy) * (1 - Math.exp(-dt * 2.5));
+          // slower graphics get a slightly softer picture instead of a jerky one
+          if (inside && !leaving && age > 3 && dt < .05) { pace += (dt - pace) * .04; if (pace > .024 && sharp > .55) { sharp *= .82; pace = .016; sizeSpace(); } }
+          look(); calm += ((leaving ? 0 : 1) - calm) * ease;
           for (const o of worlds) {
             const p = Math.max(0, Math.min(1, (now - since - 420 - [190, 90, 0, 140, 240][o.i]) / 1500));
             if (inside) o.open = 1 - Math.pow(1 - p, 4);   // each place arrives from far away and settles
             o.hot *= Math.exp(-dt * 2.2);
-            const target = inside ? o.base * Math.min(1, p * 2) + (o.over ? .35 : 0) + o.hot * .5 : 0;
-            o.power += (target - o.power) * (1 - Math.exp(-dt * 6)); o.zoom += ((o.over ? 1 : 0) - o.zoom) * (1 - Math.exp(-dt * 5));
+            const target = inside ? o.base * Math.min(1, p * 2) + (o.peek ? .22 : seenNow && !slides.matches ? -.12 * o.base : 0) + o.hot * .5 : 0;
+            o.power += (target - o.power) * (1 - Math.exp(-dt * 6)); o.zoom += ((o.peek ? 1 : 0) - o.zoom) * (1 - Math.exp(-dt * 5));
             if (leaving === o) { const z = Math.min(1, (now - o.left) / 980); o.grow = 1 + (2.5 * Math.hypot(innerWidth, innerHeight) / o.size) * z * z * z; }
             else if (leaving) o.power *= Math.exp(-dt * 9);
             place(o);
-            if (!leaving) o.y += Math.sin(t * .55 + o.i * 1.9) * o.size * .014;   // floating
           }
-          if (leaving) for (const o of worlds) if (o !== leaving) o.r *= Math.max(0, 1 - (now - leaving.left) / 420);
+          if (leaving) for (const o of worlds) if (o !== leaving) { const k = Math.max(0, 1 - (now - leaving.left) / 420); o.rx *= k; o.ry *= k; }
           drawSpace(t); drawStars(dt, leaving ? .9 : .018 + 1.5 * Math.exp(-age * 2.3));
         }
 
