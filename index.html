@@ -67,9 +67,9 @@
   .in main,.in footer{opacity:0;visibility:hidden;transition:opacity .45s,transform .9s cubic-bezier(.5,0,.2,1),visibility 0s .9s}
   .in main{transform:scale(1.7)}
   #fire{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity 1.2s}
-  .in #fire{transform:translateY(70%);opacity:.6}
+  .in #fire{transform:translateY(70%);opacity:0}
   #rings{z-index:4}
-  .worlds{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr;overflow:hidden auto;overscroll-behavior:contain;
+  .worlds{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden auto;overscroll-behavior:contain;
     padding:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;
     font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
   .in .worlds{visibility:visible;opacity:1;transition:opacity .5s .15s}
@@ -78,21 +78,26 @@
   .home img{display:block;width:76px;height:auto}
   h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-variation-settings:"opsz" 26;font-weight:400;color:#f6f1ed;letter-spacing:-.015em}
   h2{font-size:clamp(1.55rem,2.9vw,2.5rem);line-height:1.15;outline:0;text-align:center}
-  .row{display:flex;align-items:center;justify-content:center;gap:clamp(28px,4vw,76px);padding:clamp(20px,4vh,44px) 24px}
-  .world{--d:min(17vw,40vh,290px);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
-  .world.main{--d:min(22.5vw,52vh,390px)}
+  .row{display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,60px);padding:clamp(20px,4vh,44px) 24px}
+  .world{--d:min(13vw,36vh,235px);display:grid;justify-items:center;text-align:center;color:#d9d1cb;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
+  .world.mid{--d:min(16vw,42vh,300px)}
+  .world.main{--d:min(20.5vw,52vh,390px)}
   .lens{width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#0a0807;transform:scale(var(--o,1));will-change:transform}
   .lens img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
   .noring .lens{box-shadow:0 0 0 2px #ff9457,0 0 34px #ff6a1a88}
   .text{transition:opacity .4s}
-  h3{font-size:clamp(1.3rem,1.9vw,1.8rem);line-height:1.15;margin-top:clamp(24px,4.4vh,44px);transition:color .3s}
+  h3{font-size:clamp(1.15rem,1.65vw,1.7rem);line-height:1.15;margin-top:clamp(24px,4.4vh,44px);transition:color .3s}
+  .mid h3{font-size:clamp(1.25rem,1.9vw,2rem)}
   .main h3{font-size:clamp(1.6rem,2.5vw,2.4rem)}
   .world p{margin-top:8px;font-size:1.02rem;line-height:1.45;max-width:17em;margin-inline:auto;text-wrap:balance}
   .soon .lens img{filter:brightness(.62)}
   a.world:hover .lens img,a.world:focus-visible .lens img{transform:scale(1.12)}
   a.world:hover h3,a.world:focus-visible h3{color:#ff9457}
   a.world:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-  .leaving .text,.leaving .top,.leaving .world:not(.go){opacity:0;transition:opacity .35s}
+  .tube{justify-self:center;display:flex;align-items:center;gap:11px;padding:12px 16px;color:#f6f1ed;font-size:1.02rem;text-decoration:none;transition:color .3s}
+  .tube::before{content:"";flex:none;border-left:9px solid #ff9457;border-block:5.5px solid transparent}
+  .tube:hover,.tube:focus-visible{color:#ff9457}
+  .leaving .tube,.leaving .text,.leaving .top,.leaving .world:not(.go){opacity:0;transition:opacity .35s}
   .leaving .worlds{overflow:hidden}
   .go{position:relative;z-index:2}
   #veil{position:fixed;inset:0;z-index:5;background:#0d0b0a;opacity:0;pointer-events:none}
@@ -101,16 +106,19 @@
     .worlds{padding-top:max(16px,env(safe-area-inset-top))}
     .top{padding:0 24px;grid-template-columns:auto 1fr}h2{text-align:right}
     .home img{width:58px}
-    .row{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:start;justify-items:center;gap:26px 14px;padding:26px 14px 10px}
-    .world,.world.main{--d:min(39vw,25vh)}
-    .world.main{order:-1}
-    h3,.main h3{margin-top:clamp(18px,3vh,30px);font-size:clamp(1.3rem,3.6vw,1.9rem);white-space:nowrap}
-    .world p{font-size:1rem;line-height:1.35;margin-top:5px;max-width:11em}
+    .row{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:start;justify-items:center;gap:20px 14px;padding:22px 14px 6px}
+    .world,.world.mid{--d:min(35vw,17.5vh)}
+    .world.main{--d:min(44vw,21vh);order:-2;grid-column:1/-1;grid-template-columns:auto auto;align-items:center;gap:clamp(26px,7vw,56px);text-align:left}
+    .world.mid{order:-1}
+    h3,.mid h3,.main h3{margin-top:clamp(14px,2.4vh,26px);font-size:clamp(1.2rem,3.3vw,1.8rem);white-space:nowrap}
+    .main h3{margin-top:0;font-size:clamp(1.75rem,5vw,2.6rem)}
+    .world p{font-size:1rem;line-height:1.35;margin-top:4px;max-width:11em}
+    .main p{margin-inline:0}
   }
   @media (max-height:520px) and (orientation:landscape){
-    .worlds{padding:10px 0}.home{padding:0}.home img{width:52px}h2{font-size:1.3rem}
-    .row{padding:14px 24px}.world{--d:min(17vw,40vh)}.world.main{--d:min(21vw,46vh)}
-    h3,.main h3{font-size:1.25rem;margin-top:16px}.world p{font-size:.85rem;margin-top:2px}
+    .worlds{padding:10px 0}.tube{padding:4px 16px;font-size:.85rem}.home{padding:0}.home img{width:52px}h2{font-size:1.3rem}
+    .row{padding:14px 24px}.world{--d:min(14vw,36vh)}.world.mid{--d:min(15vw,39vh)}.world.main{--d:min(18vw,45vh)}
+    h3,.mid h3,.main h3{font-size:1.1rem;margin-top:14px}.world p{font-size:.85rem;margin-top:2px}
   }
   @media (prefers-reduced-motion:reduce){main,footer,#fire,.worlds,.lens img,.leaving *{transition:none!important}.in main{transform:none}
     .leaving #veil{opacity:0}.glow,.heat::before{animation:none}.heat{display:none}
@@ -142,19 +150,24 @@
         <div class="lens"><img src="world-playlists.jpg" alt="" width="720" height="720"></div>
         <div class="text"><h3>Playlist manager</h3><p>Coming soon</p></div>
       </div>
-      <a class="world main" href="/dj/">
-        <div class="lens"><img src="world-dj.jpg" alt="" width="800" height="800"></div>
-        <div class="text"><h3>Book a DJ</h3><p>DJ Era NYC and DJ Mika</p></div>
-      </a>
-      <a class="world main" href="/production/">
+      <a class="world mid" href="/production/">
         <div class="lens"><img src="world-production.jpg" alt="" width="720" height="720"></div>
         <div class="text"><h3>Music production</h3><p>Beats and full projects</p></div>
+      </a>
+      <a class="world main" href="/dj/">
+        <div class="lens"><img src="world-dj.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Book a DJ</h3><p>DJ Era NYC and DJ Mika</p></div>
+      </a>
+      <a class="world mid" href="/phiresoundzradio/">
+        <div class="lens"><img src="world-radio.jpg" alt="" width="720" height="720"></div>
+        <div class="text"><h3>Phire Soundz Radio</h3><p>Coming back soon</p></div>
       </a>
       <a class="world" href="https://portal.phirehub.com/">
         <div class="lens"><img src="world-portal.jpg" alt="" width="720" height="720"></div>
         <div class="text"><h3>Client portal</h3><p>Sign in for clients</p></div>
       </a>
     </div>
+    <a class="tube" href="https://youtube.com/@phiresoundzradio">Watch Phire Soundz Radio on YouTube</a>
   </section>
   <div id="veil"></div>
   <footer>© <span id="y">2026</span> Phire Hub</footer>
@@ -230,7 +243,7 @@
       const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(prog, s); };
       sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
       sh(g.FRAGMENT_SHADER, `precision highp float;
-        uniform vec4 w[4]; uniform vec2 k[4]; uniform float t,H; uniform sampler2D grain;
+        uniform vec4 w[5]; uniform vec2 k[5]; uniform float t,H; uniform sampler2D grain;
         float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
         float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.;a*=.5;}return v;}
         vec4 ring(vec2 c,float r,float pw,float s,float u){
@@ -251,7 +264,7 @@
           vec3 col=c1*tongue*.85+vec3(1.,.72,.42)*wire*1.35+vec3(1.,.33,.07)*glow;
           return vec4(col*pw,min(1.,(tongue*.7+wire+glow*.35)*pw));
         }
-        void main(){vec4 c=ring(w[0].xy,w[0].z,w[0].w,k[0].x,k[0].y)+ring(w[1].xy,w[1].z,w[1].w,k[1].x,k[1].y)+ring(w[2].xy,w[2].z,w[2].w,k[2].x,k[2].y)+ring(w[3].xy,w[3].z,w[3].w,k[3].x,k[3].y);
+        void main(){vec4 c=ring(w[0].xy,w[0].z,w[0].w,k[0].x,k[0].y)+ring(w[1].xy,w[1].z,w[1].w,k[1].x,k[1].y)+ring(w[2].xy,w[2].z,w[2].w,k[2].x,k[2].y)+ring(w[3].xy,w[3].z,w[3].w,k[3].x,k[3].y)+ring(w[4].xy,w[4].z,w[4].w,k[4].x,k[4].y);
           gl_FragColor=vec4(min(c.rgb,vec3(1.)),min(c.a,1.));}`);
       g.linkProgram(prog);
       if (g.getProgramParameter(prog, g.LINK_STATUS)) {
@@ -361,10 +374,10 @@
         rx += (tx + Math.sin(t * .7) * 1.6 - rx) * ease; ry += (ty + Math.sin(t * .5) * 3 - ry) * ease;
         mark.style.setProperty('--rx', rx.toFixed(2) + 'deg'); mark.style.setProperty('--ry', ry.toFixed(2) + 'deg');
         mark.style.setProperty('--s', (1 + heat.flare * .05).toFixed(4));
-        drawFire(t);
+        if (!inside || now - since < 1300) drawFire(t);   // hidden in the menu, so not drawn there
         if (inside || now - since < 600) {
           worlds.forEach((o, i) => {
-            const p = Math.max(0, Math.min(1, (now - since - 260 - [220, 0, 120, 340][i]) / 1050)), q = p - 1;
+            const p = Math.max(0, Math.min(1, (now - since - 260 - [240, 110, 0, 170, 320][i]) / 1050)), q = p - 1;
             if (inside) o.open = p ? 1 + 2.1 * q * q * q + 1.1 * q * q : 0;   // springs open, a touch past its size
             o.hot *= Math.exp(-dt * 2.2);
             const target = inside ? o.base + (o.over ? .55 : 0) + o.hot * .8 + (p < 1 ? .5 : 0) : 0;
